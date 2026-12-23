@@ -294,6 +294,35 @@ async function downloadStrip() {
 let peerConnection = null;
 
 let togetherStream = null;
+let viewChannel = null;
+
+function sendMirrorView() {
+  if (viewChannel?.readyState !== "open") return;
+  const mirrored = document.getElementById("togetherMirror").getAttribute("aria-pressed") === "true";
+  viewChannel.send(mirrored ? "mirror:1" : "mirror:0");
+}
+
+function useViewChannel(channel) {
+  if (channel.label !== "booth-view") return;
+  viewChannel = channel;
+  channel.onopen = sendMirrorView;
+  channel.onmessage = event => {
+    if (channel !== viewChannel) return;
+    if (event.data === "mirror:1" || event.data === "mirror:0") {
+      window.dispatchEvent(new CustomEvent("together-remote-mirror", {
+        detail: event.data === "mirror:1"
+      }));
+    }
+  };
+  channel.onclose = () => {
+    if (channel !== viewChannel) return;
+    viewChannel = null;
+    window.dispatchEvent(new CustomEvent("together-remote-mirror", { detail: false }));
+  };
+  if (channel.readyState === "open") sendMirrorView();
+}
+
+window.addEventListener("together-mirror-change", sendMirrorView);
 
 let microphoneStream = null;
 let microphoneRequest = 0;
@@ -472,6 +501,10 @@ function createPeerConnection(offerAudio = false) {
     connection.addTrack(track, togetherStream);
   });
   if (offerAudio) connection.addTransceiver("audio", { direction: "sendrecv" });
+  if (offerAudio) useViewChannel(connection.createDataChannel("booth-view"));
+  connection.ondatachannel = event => {
+    if (connection === peerConnection) useViewChannel(event.channel);
+  };
 
   connection.ontrack = (event) => {
     if (event.track.kind === "audio") {
@@ -905,6 +938,7 @@ async function stopTogether() {
     peerConnection.onicecandidate = null;
 
     peerConnection.ontrack = null;
+    peerConnection.ondatachannel = null;
 
     peerConnection.onconnectionstatechange = null;
 
@@ -912,6 +946,10 @@ async function stopTogether() {
 
     peerConnection = null;
   }
+
+  viewChannel?.close();
+  viewChannel = null;
+  window.dispatchEvent(new CustomEvent("together-remote-mirror", { detail: false }));
 
   resetVoice();
 

@@ -1002,6 +1002,7 @@ h1 span {
 }
 .mirror-option input { accent-color: #a96770; }
 #soloVideo.is-unmirrored, #localVideo.is-unmirrored { transform: none; }
+#remoteVideo.is-remote-mirrored { transform: scaleX(-1); }
 .together-review { margin-top: 12px; text-align: left; padding: 14px; }
 .together-review h2 { display: flex; justify-content: space-between; align-items: center; }
 #togetherRoundCount { font: 700 13px 'DM Sans', sans-serif; color: #a15d64; }

@@ -18,6 +18,7 @@ const colors = {
 };
 let light = 'natural';
 let mirrored = true;
+let remoteMirrored = false;
 let pairs = Array(4).fill(null);
 let flipped = Array(4).fill(false);
 let running = false;
@@ -41,7 +42,15 @@ function updateMirrorPreview() {
   local.classList.toggle('is-unmirrored', !mirrored);
   mirror.setAttribute('aria-pressed', String(mirrored));
 }
-mirror.addEventListener('click', () => { mirrored = !mirrored; updateMirrorPreview(); });
+mirror.addEventListener('click', () => {
+  mirrored = !mirrored;
+  updateMirrorPreview();
+  window.dispatchEvent(new CustomEvent('together-mirror-change'));
+});
+window.addEventListener('together-remote-mirror', event => {
+  remoteMirrored = event.detail === true;
+  remote.classList.toggle('is-remote-mirrored', remoteMirrored);
+});
 updateMirrorPreview();
 
 function drawVideo(context, video, x, mirrorView) {
@@ -63,7 +72,7 @@ function capturePair() {
   canvas.height = 480;
   const context = canvas.getContext('2d');
   drawVideo(context, local, 0, mirrored);
-  drawVideo(context, remote, 640, false);
+  drawVideo(context, remote, 640, remoteMirrored);
   return canvas;
 }
 function drawPair(context, pair, x, y, flip, gap = 0) {
