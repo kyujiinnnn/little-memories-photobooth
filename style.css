@@ -966,3 +966,15 @@ h1 span {
     .together-room-actions, .together-join { gap: 6px; }
     .together-room-actions .primary-btn { padding: 9px 12px; font-size: 13px; }
 }
+
+.together-voice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    color: #715b58;
+    font-size: 13px;
+}
+.together-voice button:disabled { opacity: .55; cursor: not-allowed; }

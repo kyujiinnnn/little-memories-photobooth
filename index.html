@@ -190,6 +190,12 @@
         <button class="solo-text-btn" id="togetherCancel" type="button" disabled>Cancel</button>
         <p id="togetherCaptureStatus" role="status">Connect both cameras to take a photo.</p>
       </section>
+      <div class="together-voice" aria-label="Voice chat controls">
+        <button class="solo-text-btn" id="voiceToggle" type="button" disabled>🎙️ Turn on mic</button>
+        <button class="solo-text-btn hidden" id="voicePlay" type="button">Play friend’s audio</button>
+        <span id="voiceStatus" role="status">Connect to your friend to use voice chat.</span>
+        <audio id="friendAudio" autoplay></audio>
+      </div>
 
       <div class="together-room-panel">
         <div class="together-room-actions">

@@ -295,6 +295,90 @@ let peerConnection = null;
 
 let togetherStream = null;
 
+let microphoneStream = null;
+let microphoneRequest = 0;
+let microphoneBusy = false;
+
+function audioTransceiver() {
+  return peerConnection?.getTransceivers().find(item =>
+    item.receiver.track.kind === "audio" && item.mid !== null &&
+    ["sendrecv", "sendonly"].includes(item.currentDirection)
+  );
+}
+
+function refreshVoiceControls() {
+  const button = document.getElementById("voiceToggle");
+  const status = document.getElementById("voiceStatus");
+  const connected = peerConnection?.connectionState === "connected";
+  button.disabled = !connected || !audioTransceiver() || microphoneBusy;
+  button.textContent = microphoneStream ? "🔇 Mute mic" : "🎙️ Turn on mic";
+  button.setAttribute("aria-pressed", String(Boolean(microphoneStream)));
+  status.textContent = microphoneBusy ? "Waiting for microphone permission…" :
+    !connected ? "Connect to your friend to use voice chat." :
+    !audioTransceiver() ? "Voice chat requires both users to open the updated booth." :
+    microphoneStream ? "Microphone on" : "Microphone muted";
+}
+
+async function toggleMicrophone() {
+  const connection = peerConnection;
+  const transceiver = audioTransceiver();
+  if (!connection || !transceiver || microphoneBusy) return;
+  const request = ++microphoneRequest;
+  microphoneBusy = true;
+  refreshVoiceControls();
+  let acquired = null;
+  try {
+    if (microphoneStream) {
+      const current = microphoneStream;
+      await transceiver.sender.replaceTrack(null);
+      current.getTracks().forEach(track => track.stop());
+      if (microphoneStream === current) microphoneStream = null;
+    } else {
+      acquired = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+      if (request !== microphoneRequest || connection !== peerConnection) return;
+      await transceiver.sender.replaceTrack(acquired.getAudioTracks()[0]);
+      if (request !== microphoneRequest || connection !== peerConnection) return;
+      microphoneStream = acquired;
+      acquired = null;
+    }
+  } catch {
+    if (request === microphoneRequest) {
+      document.getElementById("voiceStatus").textContent = "Could not access the microphone. Check your browser permission.";
+    }
+  } finally {
+    acquired?.getTracks().forEach(track => track.stop());
+    if (request === microphoneRequest) {
+      microphoneBusy = false;
+      const status = document.getElementById("voiceStatus");
+      if (!status.textContent.startsWith("Could not")) refreshVoiceControls();
+      else document.getElementById("voiceToggle").disabled = !audioTransceiver();
+    }
+  }
+}
+
+function resetVoice() {
+  microphoneRequest++;
+  microphoneBusy = false;
+  microphoneStream?.getTracks().forEach(track => track.stop());
+  microphoneStream = null;
+  const audio = document.getElementById("friendAudio");
+  audio.pause();
+  audio.srcObject = null;
+  document.getElementById("voicePlay").classList.add("hidden");
+  refreshVoiceControls();
+}
+
+document.getElementById("voiceToggle").addEventListener("click", () => void toggleMicrophone());
+document.getElementById("voicePlay").addEventListener("click", async () => {
+  const audio = document.getElementById("friendAudio");
+  try {
+    await audio.play();
+    document.getElementById("voicePlay").classList.add("hidden");
+  } catch {
+    document.getElementById("voiceStatus").textContent = "Could not play your friend’s audio.";
+  }
+});
+
 let activeRoomCode = null;
 
 let unsubscribeListeners = [];
@@ -379,7 +463,7 @@ async function startTogetherCamera() {
 // CREATE PEER CONNECTION
 // ==========================================
 
-function createPeerConnection() {
+function createPeerConnection(offerAudio = false) {
   const connection = new RTCPeerConnection(rtcConfiguration);
 
   peerConnection = connection;
@@ -387,9 +471,21 @@ function createPeerConnection() {
   togetherStream.getTracks().forEach((track) => {
     connection.addTrack(track, togetherStream);
   });
+  if (offerAudio) connection.addTransceiver("audio", { direction: "sendrecv" });
 
   connection.ontrack = (event) => {
-    console.log("Remote video track received.");
+    if (event.track.kind === "audio") {
+      const audio = document.getElementById("friendAudio");
+      audio.srcObject = new MediaStream([event.track]);
+      const playButton = document.getElementById("voicePlay");
+      const playAudio = () => {
+        audio.play().then(() => playButton.classList.add("hidden"))
+          .catch(() => playButton.classList.remove("hidden"));
+      };
+      event.track.addEventListener("unmute", playAudio);
+      if (!event.track.muted) playAudio();
+      return;
+    }
 
     const remoteVideo = document.getElementById("remoteVideo");
 
@@ -400,6 +496,7 @@ function createPeerConnection() {
 
   connection.onconnectionstatechange = () => {
     if (connection !== peerConnection) return;
+    refreshVoiceControls();
 
     const state = connection.connectionState;
 
@@ -495,7 +592,7 @@ async function createRoom() {
 
     await startTogetherCamera();
 
-    const connection = createPeerConnection();
+    const connection = createPeerConnection(true);
 
     let roomCode = null;
 
@@ -732,6 +829,12 @@ async function joinRoom() {
       new RTCSessionDescription(roomData.offer),
     );
 
+    // Allow voice in both directions when the host offered an audio channel.
+    const audioChannel = connection.getTransceivers().find(item =>
+      item.mid !== null && item.receiver.track.kind === "audio"
+    );
+    if (audioChannel) audioChannel.direction = "sendrecv";
+
     await applyPendingCandidates();
 
     // Save guest ICE candidates
@@ -809,6 +912,8 @@ async function stopTogether() {
 
     peerConnection = null;
   }
+
+  resetVoice();
 
   // Stop camera tracks
   if (togetherStream) {
