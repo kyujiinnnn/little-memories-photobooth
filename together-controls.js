@@ -1,3 +1,5 @@
+import { saveStrip, updateStrip } from './gallery-store.js?v=both-booths-1';
+
 const studio = document.getElementById('togetherPage');
 const local = document.getElementById('localVideo');
 const remote = document.getElementById('remoteVideo');
@@ -10,6 +12,8 @@ const photo = document.getElementById('togetherPhoto');
 const download = document.getElementById('togetherDownload');
 const yourDownload = document.getElementById('yourStripDownload');
 const friendDownload = document.getElementById('friendStripDownload');
+const galleryStatus = document.getElementById('togetherGalleryStatus');
+const gallerySave = document.getElementById('togetherSaveGallery');
 const rounds = document.getElementById('togetherRounds');
 const count = document.getElementById('togetherRoundCount');
 const counters = [...studio.querySelectorAll('.together-countdown')];
@@ -28,6 +32,54 @@ let runId = 0;
 let syncReady = false;
 let session = null;
 let countdownTimer = null;
+let galleryId = null;
+let galleryGeneration = 0;
+let galleryQueue = Promise.resolve();
+let lastQueued = null;
+let resultCanvas = null;
+
+function sameGalleryState(state) {
+  return state && state.light === light &&
+    state.pairs.every((pair, index) => pair === pairs[index]) &&
+    state.flipped.every((value, index) => value === flipped[index]);
+}
+function saveTogetherGallery(force = false) {
+  if (!resultCanvas || running || !pairs.every(Boolean) || (!force && sameGalleryState(lastQueued))) return;
+  lastQueued = { pairs: pairs.slice(), flipped: flipped.slice(), light };
+  const generation = galleryGeneration;
+  const canvas = resultCanvas;
+  galleryStatus.textContent = 'Saving to this browser’s gallery…';
+  galleryQueue = galleryQueue.catch(() => {}).then(async () => {
+    if (generation !== galleryGeneration) return;
+    try {
+      let savedId = galleryId;
+      const blob = await new Promise((resolve, reject) => canvas.toBlob(
+        value => value ? resolve(value) : reject(new Error('Could not create strip.')), 'image/png'
+      ));
+      if (savedId !== null) {
+        try {
+          await updateStrip(savedId, blob);
+        } catch (error) {
+          if (error.message !== 'STRIP_MISSING') throw error;
+          savedId = await saveStrip(blob, 'together');
+        }
+      } else {
+        savedId = await saveStrip(blob, 'together');
+      }
+      if (generation === galleryGeneration) {
+        galleryId = savedId;
+        galleryStatus.textContent = 'Saved to this browser’s gallery.';
+      }
+    } catch (error) {
+      if (generation !== galleryGeneration) return;
+      lastQueued = null;
+      galleryStatus.textContent = error.message === 'GALLERY_FULL'
+        ? 'Your 15 gallery slots are full. Delete a strip, then try Save to Gallery again.'
+        : 'Could not save locally. You can still download the strip.';
+    }
+  });
+}
+gallerySave.addEventListener('click', () => saveTogetherGallery(true));
 
 function sendSession(message) {
   const detail = { message, ok: false };
@@ -145,6 +197,7 @@ function buildPersonStrip(person) {
 }
 function renderResult() {
   if (running || !pairs.every(Boolean)) {
+    resultCanvas = null;
     result.classList.add('hidden');
     photo.removeAttribute('src');
     download.removeAttribute('href');
@@ -172,11 +225,13 @@ function renderResult() {
   context.font = '20px Georgia';
   context.fillText('♡ Thank you for making memories ♡', canvas.width / 2, canvas.height - 25);
   const url = canvas.toDataURL('image/png');
+  resultCanvas = canvas;
   photo.src = url;
   download.href = url;
   yourDownload.href = yourStrip.toDataURL('image/png');
   friendDownload.href = friendStrip.toDataURL('image/png');
   result.classList.remove('hidden');
+  saveTogetherGallery();
 }
 function renderRounds() {
   rounds.replaceChildren();
@@ -372,6 +427,11 @@ start.addEventListener('click', () => {
 });
 cancel.addEventListener('click', () => stopTimer('Set stopped. Your completed rounds are kept.'));
 function reset() {
+  galleryGeneration++;
+  galleryId = null;
+  lastQueued = null;
+  resultCanvas = null;
+  galleryStatus.textContent = '';
   pairs = Array(4).fill(null);
   flipped = Array(4).fill(false);
   stopTimer('Connect both cameras to start a set.');

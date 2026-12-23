@@ -1,4 +1,4 @@
-import { GALLERY_LIMIT, listStrips, deleteStrip } from "./gallery-store.js";
+import { GALLERY_LIMIT, listStrips, deleteStrip } from "./gallery-store.js?v=both-booths-1";
 
 const grid = document.getElementById("galleryGrid");
 const count = document.getElementById("galleryCount");
@@ -87,7 +87,7 @@ function makePhotoSlot(strip, number) {
 
   const date = document.createElement("p");
   date.className = "slot-date";
-  date.textContent = formatDate(strip.createdAt);
+  date.textContent = (strip.type === "together" ? "Together" : "Solo") + " · " + formatDate(strip.createdAt);
   card.append(preview, date);
   return card;
 }
@@ -104,7 +104,7 @@ async function renderGallery() {
     for (let i = 0; i < GALLERY_LIMIT; i++) {
       grid.append(i < strips.length ? makePhotoSlot(strips[i], i + 1) : makeEmptySlot(i + 1));
     }
-    if (!strips.length) feedback.textContent = "Your completed Solo Booth strips will appear here.";
+    if (!strips.length) feedback.textContent = "Your completed Solo and Together Booth strips will appear here.";
   } catch {
     if (version === renderVersion) {
       count.textContent = "Local gallery is unavailable in this browser.";

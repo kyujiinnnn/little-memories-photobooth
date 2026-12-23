@@ -43,12 +43,13 @@ export async function listStrips() {
   });
 }
 
-export async function saveStrip(blob) {
+export async function saveStrip(blob, type = "solo") {
   const db = await openGallery();
   return new Promise((resolve, reject) => {
     const transaction = db.transaction(STORE_NAME, "readwrite");
     const store = transaction.objectStore(STORE_NAME);
     let full = false;
+    let id;
     const count = store.count();
     count.onsuccess = () => {
       if (count.result >= GALLERY_LIMIT) {
@@ -56,12 +57,35 @@ export async function saveStrip(blob) {
         transaction.abort();
         return;
       }
-      store.add({ blob, createdAt: new Date().toISOString() });
+      const request = store.add({ blob, type, createdAt: new Date().toISOString() });
+      request.onsuccess = () => { id = request.result; };
     };
-    transaction.oncomplete = () => resolve();
+    transaction.oncomplete = () => resolve(id);
     transaction.onabort = () => reject(full
       ? new Error("GALLERY_FULL")
       : transaction.error || new Error("Could not save to this browser."));
+  });
+}
+
+export async function updateStrip(id, blob) {
+  const db = await openGallery();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE_NAME, "readwrite");
+    const store = transaction.objectStore(STORE_NAME);
+    let missing = false;
+    const request = store.get(id);
+    request.onsuccess = () => {
+      if (!request.result) {
+        missing = true;
+        transaction.abort();
+        return;
+      }
+      store.put({ ...request.result, blob });
+    };
+    transaction.oncomplete = () => resolve(id);
+    transaction.onabort = () => reject(missing
+      ? new Error("STRIP_MISSING")
+      : transaction.error || new Error("Could not update this browser's gallery."));
   });
 }
 
