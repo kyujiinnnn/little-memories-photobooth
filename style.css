@@ -1,0 +1,290 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff8f5;
+    color: #623d40;
+    min-height: 100vh;
+}
+
+.home {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+header {
+    padding: 28px 8%;
+}
+
+.brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #a36b70;
+}
+
+.welcome {
+    max-width: 850px;
+    margin: 75px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #b27d80;
+    letter-spacing: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+h1 span {
+    color: #cf9299;
+}
+
+.subtitle {
+    color: #987c7d;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.mode-container {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.mode-card {
+    width: 260px;
+    padding: 30px 20px;
+    background: white;
+    border: 1px solid #f0dcd9;
+    border-radius: 20px;
+    color: #623d40;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.mode-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #d9b5b533;
+    border-color: #d69ba2;
+}
+
+.mode-icon {
+    font-size: 42px;
+}
+
+.mode-card h2 {
+    font-family: 'Playfair Display', serif;
+    margin: 16px 0 8px;
+}
+
+.mode-card p {
+    font-size: 13px;
+    color: #a38b8b;
+}
+
+.arrow {
+    display: inline-block;
+    margin-top: 22px;
+    color: #c17f87;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 65px;
+    color: #b89c9d;
+    font-size: 12px;
+}
+
+.decoration {
+    position: absolute;
+    top: 180px;
+    left: 8%;
+    color: #e7b6b8;
+    font-size: 45px;
+}
+
+.star {
+    left: auto;
+    right: 10%;
+    top: 350px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.camera-page {
+    min-height: 100vh;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.camera-page h1 {
+    font-size: 45px;
+}
+
+.back {
+    display: block;
+    background: none;
+    border: none;
+    color: #a36b70;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.camera-box {
+    width: min(90%, 550px);
+    height: 350px;
+    margin: 30px auto;
+    background: #f0e4e1;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.camera-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.camera-box p {
+    position: absolute;
+    color: #805e60;
+    font-size: 13px;
+    background: #fff8f5cc;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.primary-btn {
+    background: #c7838b;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 8px;
+    font-family: inherit;
+}
+
+.primary-btn:hover {
+    background: #a96770;
+}
+
+.room-options {
+    margin: 40px auto;
+    max-width: 400px;
+}
+
+.join-box {
+    margin-top: 25px;
+}
+
+.join-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e8c9c9;
+    border-radius: 12px;
+    outline: none;
+    text-align: center;
+}
+
+#roomMessage {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #a36b70;
+}
+
+@media (max-width: 600px) {
+    .welcome {
+        margin-top: 45px;
+    }
+
+    .mode-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .camera-box {
+        height: 280px;
+    }
+}
+
+
+/* PHOTOBOOTH FEATURES */
+
+.photo-controls {
+    margin: 20px auto;
+    max-width: 650px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.camera-box {
+    position: relative;
+}
+
+#countdown {
+    position: absolute;
+    color: white;
+    font-size: 100px;
+    font-weight: bold;
+    text-shadow: 0 3px 15px #000;
+    z-index: 5;
+}
+
+.photo-results {
+    max-width: 600px;
+    margin: 45px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+}
+
+.photo-results h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.photo-preview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.photo-preview img {
+    width: 100%;
+    border-radius: 10px;
+    border: 5px solid #f5e5e3;
+    object-fit: cover;
+}

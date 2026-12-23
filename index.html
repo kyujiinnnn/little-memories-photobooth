@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Memories | Photobooth</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="home" id="home">
+      <div class="decoration">♡</div>
+      <div class="decoration star">✦</div>
+
+      <header>
+        <p class="brand">✿ LITTLE MEMORIES ✿</p>
+      </header>
+
+      <section class="welcome">
+        <p class="eyebrow">A little place for happy memories</p>
+        <h1>Let's take<br /><span>some pictures!</span></h1>
+        <p class="subtitle">
+          Capture your favorite moments, alone or with someone special.
+        </p>
+
+        <div class="mode-container">
+          <button class="mode-card" onclick="openSolo()">
+            <span class="mode-icon">📷</span>
+            <h2>Solo Booth</h2>
+            <p>Just me, myself and I.</p>
+            <span class="arrow">Let's go →</span>
+          </button>
+
+          <button class="mode-card" onclick="openTogether()">
+            <span class="mode-icon">💕</span>
+            <h2>Together Booth</h2>
+            <p>Make memories with a friend.</p>
+            <span class="arrow">Let's connect →</span>
+          </button>
+        </div>
+
+        <p class="footer">Made with ♡ for unforgettable moments</p>
+      </section>
+    </main>
+
+    <!-- SOLO MODE -->
+    <section class="camera-page hidden" id="soloPage">
+      <button class="back" onclick="goHome()">← Back home</button>
+
+      <h1>Solo Booth 📸</h1>
+      <p>Strike a pose and capture your memories!</p>
+
+      <div class="camera-box">
+        <video id="soloVideo" autoplay playsinline></video>
+        <p id="cameraMessage">Turn on your camera to begin.</p>
+        <div id="countdown"></div>
+      </div>
+
+      <div class="photo-controls">
+        <button class="primary-btn" onclick="startCamera()">
+          Turn on camera
+        </button>
+
+        <button class="primary-btn" onclick="startPhotobooth()">
+          Take 4 Photos 📸
+        </button>
+
+        <button class="primary-btn" onclick="stopCamera()">
+          Turn off camera
+        </button>
+      </div>
+
+      <div id="photoResults" class="photo-results hidden">
+        <h2>Your Memories ♡</h2>
+
+        <div id="photoPreview" class="photo-preview"></div>
+
+        <button class="primary-btn" onclick="retakePhotos()">
+          Retake Photos
+        </button>
+
+        <button class="primary-btn" onclick="downloadStrip()">
+          Download Photo Strip ↓
+        </button>
+      </div>
+
+      <canvas id="photoCanvas" hidden></canvas>
+    </section>
+
+    <section class="camera-page hidden" id="togetherPage">
+      <button class="back" onclick="goHome()">← Back home</button>
+
+      <h1>Together Booth 💕</h1>
+      <p>Invite someone to capture memories with you!</p>
+
+      <div class="room-options">
+        <button class="primary-btn" onclick="createRoom()">
+          Create a room
+        </button>
+
+        <div class="join-box">
+          <input id="roomCode" placeholder="Enter room code" />
+          <button class="primary-btn" onclick="joinRoom()">Join room</button>
+        </div>
+
+        <h2 id="displayRoomCode"></h2>
+        <p id="roomMessage">Create or join a room to begin.</p>
+
+        <div class="camera-box">
+          <h3>Your Camera</h3>
+          <video id="localVideo" autoplay playsinline muted></video>
+        </div>
+
+        <div class="camera-box">
+          <h3>Your Friend's Camera</h3>
+          <video id="remoteVideo" autoplay playsinline></video>
+        </div>
+
+        <button class="primary-btn" onclick="stopTogether()">Disconnect</button>
+      </div>
+    </section>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
