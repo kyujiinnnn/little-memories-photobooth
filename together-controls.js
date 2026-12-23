@@ -140,8 +140,17 @@ function renderResult() {
   const context = canvas.getContext('2d');
   context.fillStyle = colors[light];
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(yourStrip, 0, 0);
-  context.drawImage(friendStrip, 624, 0);
+  context.fillStyle = '#754b50';
+  context.textAlign = 'center';
+  context.font = 'bold 36px Georgia';
+  context.fillText('LITTLE MEMORIES ♡', canvas.width / 2, 55);
+  context.font = '20px Arial';
+  context.fillText('A little moment to remember', canvas.width / 2, 95);
+  // Place only the photos from each strip beneath the shared heading.
+  context.drawImage(yourStrip, 0, 120, 600, 1780, 0, 120, 600, 1780);
+  context.drawImage(friendStrip, 0, 120, 600, 1780, 624, 120, 600, 1780);
+  context.font = '20px Georgia';
+  context.fillText('♡ Thank you for making memories ♡', canvas.width / 2, canvas.height - 25);
   const url = canvas.toDataURL('image/png');
   photo.src = url;
   download.href = url;
