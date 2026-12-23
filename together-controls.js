@@ -25,6 +25,20 @@ let pairs = Array(4).fill(null);
 let flipped = Array(4).fill(false);
 let running = false;
 let runId = 0;
+let syncReady = false;
+let session = null;
+let countdownTimer = null;
+
+function sendSession(message) {
+  const detail = { message, ok: false };
+  window.dispatchEvent(new CustomEvent('together-session-send', { detail }));
+  return detail.ok;
+}
+function clearRemoteCountdown() {
+  if (countdownTimer !== null) clearInterval(countdownTimer);
+  countdownTimer = null;
+  showCount();
+}
 
 function camerasReady() {
   return [local, remote].every(video => video.srcObject &&
@@ -35,7 +49,7 @@ function showCount(value = '') {
 }
 function updateControls() {
   const complete = pairs.every(Boolean);
-  start.disabled = !camerasReady() || running || complete;
+  start.disabled = !camerasReady() || !syncReady || running || complete;
   cancel.disabled = !running;
   delay.disabled = running;
   count.textContent = pairs.filter(Boolean).length + ' / 4';
@@ -60,6 +74,12 @@ window.addEventListener('together-view-sync', event => {
     synced: 'Friend’s Flip view is synced.'
   };
   document.getElementById('remoteViewStatus').textContent = messages[event.detail] || messages.waiting;
+  syncReady = event.detail === 'synced';
+  if (!syncReady && running) stopTimer('Photo sync disconnected. Reconnect to continue.', false);
+  else {
+    if (syncReady && !running && !pairs.some(Boolean)) status.textContent = 'Photo sync ready. Either person can start.';
+    renderAll();
+  }
 });
 updateMirrorPreview();
 
@@ -191,7 +211,7 @@ function renderRounds() {
       button.addEventListener('click', action);
       actions.append(button);
     }
-    addButton(pair ? 'Retake' : 'Take', running || !camerasReady(), () => void runRounds([index]));
+    addButton(pair ? 'Retake' : 'Take', running || !syncReady || !camerasReady(), () => void runRounds([index]));
     addButton('Delete', running || !pair, () => {
       pairs[index] = null;
       flipped[index] = false;
@@ -212,20 +232,33 @@ function renderAll() {
   renderResult();
 }
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-function stopTimer(message) {
+function stopTimer(message, notify = true) {
+  if (notify && session) sendSession({ type: 'stop', id: session.id });
+  session = null;
   runId++;
   running = false;
-  showCount();
+  clearRemoteCountdown();
   if (message) status.textContent = message;
   renderAll();
 }
 async function runRounds(indices) {
-  if (running || !camerasReady() || !indices.length) return;
+  if (running || !syncReady || !camerasReady() || !indices.length) return;
   const current = ++runId;
+  const id = crypto.randomUUID();
+  session = { id, owner: true };
   running = true;
+  if (!sendSession({ type: 'start', id })) {
+    stopTimer('Could not start photo sync.', false);
+    return;
+  }
   renderAll();
   try {
     for (const index of indices) {
+      if (current !== runId) return;
+      if (!sendSession({ type: 'round', id, index, seconds: Number(delay.value) })) {
+        stopTimer('Photo sync disconnected. Reconnect to continue.', false);
+        return;
+      }
       for (let seconds = Number(delay.value); seconds > 0; seconds--) {
         if (current !== runId) return;
         if (!camerasReady()) {
@@ -241,20 +274,98 @@ async function runRounds(indices) {
         stopTimer('A camera disconnected. Reconnect before continuing.');
         return;
       }
-      pairs[index] = capturePair();
+      const pair = capturePair();
+      if (!sendSession({ type: 'photo', id, index, image: pair.toDataURL('image/jpeg', .9) })) {
+        stopTimer('Could not share this round. Reconnect and try again.');
+        return;
+      }
+      pairs[index] = pair;
       flipped[index] = false;
       showCount('♡');
+      updateControls();
       renderRounds();
       await wait(400);
     }
     if (current === runId) {
-      stopTimer(pairs.every(Boolean) ? 'All 8 photos are ready to download.' : 'Round ready.');
+      sendSession({ type: 'end', id });
+      stopTimer(pairs.every(Boolean) ? 'All 8 photos are ready to download.' : 'Round ready.', false);
       if (pairs.every(Boolean)) result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   } catch {
     if (current === runId) stopTimer('Could not capture this round. Please try again.');
   }
 }
+
+async function receivePhoto(message, currentSession) {
+  const image = new Image();
+  image.src = message.image;
+  await image.decode();
+  if (session !== currentSession) return;
+  const pair = document.createElement('canvas');
+  pair.width = 1280;
+  pair.height = 480;
+  const context = pair.getContext('2d');
+  // Each person sees their own photos in the left column.
+  context.drawImage(image, 640, 0, 640, 480, 0, 0, 640, 480);
+  context.drawImage(image, 0, 0, 640, 480, 640, 0, 640, 480);
+  pairs[message.index] = pair;
+  flipped[message.index] = false;
+  updateControls();
+  renderRounds();
+}
+
+window.addEventListener('together-session-message', async event => {
+  const message = event.detail;
+  if (!message || typeof message.id !== 'string') return;
+  if (message.type === 'start') {
+    // If both people start together, the same session wins on both screens.
+    if (session && session.id <= message.id) return;
+    if (running) stopTimer(null, false);
+    session = { id: message.id, owner: false, pending: [] };
+    running = true;
+    status.textContent = 'Your friend started the photo set.';
+    renderAll();
+    return;
+  }
+  const currentSession = session;
+  if (!currentSession || currentSession.id !== message.id) return;
+  if (message.type === 'stop') {
+    stopTimer('Set stopped. Completed rounds are kept.', false);
+    return;
+  }
+  if (currentSession.owner) return;
+  if (message.type === 'round') {
+    if (!Number.isInteger(message.index) || message.index < 0 || message.index > 3 ||
+        ![3, 5, 10].includes(message.seconds)) return;
+    clearRemoteCountdown();
+    const end = Date.now() + message.seconds * 1000;
+    const tick = () => {
+      const seconds = Math.max(1, Math.ceil((end - Date.now()) / 1000));
+      showCount(seconds);
+      status.textContent = 'Round ' + (message.index + 1) + ' in ' + seconds + ' seconds.';
+    };
+    tick();
+    countdownTimer = setInterval(tick, 200);
+    return;
+  }
+  if (message.type === 'photo') {
+    if (!Number.isInteger(message.index) || message.index < 0 || message.index > 3 ||
+        typeof message.image !== 'string' || !message.image.startsWith('data:image/jpeg;base64,')) return;
+    clearRemoteCountdown();
+    showCount('♡');
+    const pending = receivePhoto(message, currentSession).catch(() => {
+      if (session === currentSession) stopTimer('Could not receive this round. Please retake it.');
+    });
+    currentSession.pending.push(pending);
+    return;
+  }
+  if (message.type === 'end') {
+    await Promise.all(currentSession.pending);
+    if (session !== currentSession) return;
+    stopTimer(pairs.every(Boolean) ? 'All 8 photos are ready to download.' : 'Round ready.', false);
+    if (pairs.every(Boolean)) result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+});
 start.addEventListener('click', () => {
   const missing = pairs.flatMap((pair, index) => pair ? [] : [index]);
   void runRounds(missing);
@@ -273,7 +384,10 @@ const observer = new MutationObserver(() => {
 });
 [local, remote].forEach(video => {
   observer.observe(video, { attributes: true, attributeFilter: ['class'] });
-  ['loadeddata', 'playing', 'emptied'].forEach(event => video.addEventListener(event, renderAll));
+  ['loadeddata', 'playing', 'emptied'].forEach(event => video.addEventListener(event, () => {
+    if (running && !camerasReady()) stopTimer('A camera disconnected. Reconnect before continuing.');
+    else renderAll();
+  }));
 });
 function applyLight() {
   studio.style.setProperty('--light-color', colors[light]);

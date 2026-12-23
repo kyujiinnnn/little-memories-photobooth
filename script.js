@@ -295,6 +295,63 @@ let peerConnection = null;
 
 let togetherStream = null;
 let viewChannel = null;
+const photoChunks = new Map();
+
+function sendBoothSession(event) {
+  const detail = event.detail;
+  detail.ok = false;
+  if (viewChannel?.readyState !== "open") return;
+  try {
+    const message = detail.message;
+    if (message.type === "photo") {
+      const size = 12000;
+      const total = Math.ceil(message.image.length / size);
+      viewChannel.send("session:" + JSON.stringify({
+        type: "photo-start", id: message.id, index: message.index, total
+      }));
+      for (let part = 0; part < total; part++) {
+        viewChannel.send("session:" + JSON.stringify({
+          type: "photo-part", id: message.id, index: message.index, part,
+          data: message.image.slice(part * size, (part + 1) * size)
+        }));
+      }
+    } else {
+      viewChannel.send("session:" + JSON.stringify(message));
+    }
+    detail.ok = true;
+  } catch {
+    window.dispatchEvent(new CustomEvent("together-view-sync", { detail: "waiting" }));
+  }
+}
+window.addEventListener("together-session-send", sendBoothSession);
+
+function receiveBoothSession(data) {
+  let message;
+  try { message = JSON.parse(data); } catch { return; }
+  if (!message || typeof message.id !== "string") return;
+  if (message.type === "photo-start") {
+    if (!Number.isInteger(message.index) || message.index < 0 || message.index > 3 ||
+        !Number.isInteger(message.total) || message.total < 1 || message.total > 256) return;
+    photoChunks.set(message.id + ":" + message.index, {
+      parts: Array(message.total).fill(null), received: 0
+    });
+  } else if (message.type === "photo-part") {
+    const key = message.id + ":" + message.index;
+    const entry = photoChunks.get(key);
+    if (!entry || !Number.isInteger(message.part) || message.part < 0 ||
+        message.part >= entry.parts.length || typeof message.data !== "string" ||
+        message.data.length > 12000 || entry.parts[message.part] !== null) return;
+    entry.parts[message.part] = message.data;
+    if (++entry.received === entry.parts.length) {
+      photoChunks.delete(key);
+      window.dispatchEvent(new CustomEvent("together-session-message", { detail: {
+        type: "photo", id: message.id, index: message.index, image: entry.parts.join("")
+      } }));
+    }
+  } else if (["start", "round", "end", "stop"].includes(message.type)) {
+    window.dispatchEvent(new CustomEvent("together-session-message", { detail: message }));
+  }
+}
 
 function sendMirrorView() {
   if (viewChannel?.readyState !== "open") return;
@@ -317,6 +374,10 @@ function useViewChannel(channel) {
   channel.onopen = onOpen;
   channel.onmessage = event => {
     if (channel !== viewChannel) return;
+    if (typeof event.data === "string" && event.data.startsWith("session:")) {
+      receiveBoothSession(event.data.slice(8));
+      return;
+    }
     if (event.data === "mirror:1" || event.data === "mirror:0") {
       window.dispatchEvent(new CustomEvent("together-remote-mirror", {
         detail: event.data === "mirror:1"
@@ -327,6 +388,7 @@ function useViewChannel(channel) {
   channel.onclose = () => {
     if (channel !== viewChannel) return;
     viewChannel = null;
+    photoChunks.clear();
     window.dispatchEvent(new CustomEvent("together-remote-mirror", { detail: false }));
     window.dispatchEvent(new CustomEvent("together-view-sync", { detail: "waiting" }));
   };
@@ -960,6 +1022,7 @@ async function stopTogether() {
 
   viewChannel?.close();
   viewChannel = null;
+  photoChunks.clear();
   window.dispatchEvent(new CustomEvent("together-remote-mirror", { detail: false }));
   window.dispatchEvent(new CustomEvent("together-view-sync", { detail: "waiting" }));
 
