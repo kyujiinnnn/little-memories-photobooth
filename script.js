@@ -1,3 +1,9 @@
+import { saveStrip } from "./gallery-store.js";
+import {
+  configureSoloStudio, refreshSoloStudio, resetSoloSet, setSoloStatus,
+  startPhotobooth, stopSet, finishSet, retakePhotos
+} from "./solo-studio.js";
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 
 import {
@@ -83,13 +89,24 @@ const togetherPage = document.getElementById("togetherPage");
 
 let cameraStream = null;
 let capturedPhotos = [];
-let isTakingPhotos = false;
+let savedPhotoSet = null;
+let savingPhotoSet = null;
+configureSoloStudio({
+  getStream: () => cameraStream,
+  onReset: () => { capturedPhotos = []; },
+  onFinish: photos => {
+    capturedPhotos = photos;
+    void saveCurrentStrip();
+  },
+  buildStrip: buildPhotoStrip
+});
 
 // ==========================================
 // PAGE NAVIGATION
 // ==========================================
 
 function openSolo() {
+  resetSoloSet();
   home.classList.add("hidden");
 
   soloPage.classList.remove("hidden");
@@ -103,6 +120,7 @@ function openTogether() {
 
 function goHome() {
   stopCamera();
+  resetSoloSet();
 
   stopTogether();
 
@@ -135,6 +153,8 @@ async function startCamera() {
     video.srcObject = cameraStream;
 
     await video.play();
+    refreshSoloStudio();
+    setSoloStatus("Camera is ready. Start your set.");
 
     message.style.display = "none";
 
@@ -153,6 +173,7 @@ async function startCamera() {
 // ==========================================
 
 function stopCamera() {
+  stopSet();
   if (cameraStream) {
     cameraStream.getTracks().forEach((track) => {
       track.stop();
@@ -174,6 +195,8 @@ function stopCamera() {
 
     message.textContent = "Turn on your camera to begin.";
   }
+  refreshSoloStudio();
+  setSoloStatus("Camera is off.");
 }
 
 // ==========================================
@@ -187,175 +210,77 @@ function sleep(ms) {
 }
 
 // ==========================================
-// START PHOTOBOOTH
-// ==========================================
-
-async function startPhotobooth() {
-  if (isTakingPhotos) return;
-
-  if (!cameraStream) {
-    alert("Please turn on your camera first!");
-
-    return;
-  }
-
-  isTakingPhotos = true;
-
-  capturedPhotos = [];
-
-  const video = document.getElementById("soloVideo");
-
-  const countdown = document.getElementById("countdown");
-
-  const results = document.getElementById("photoResults");
-
-  const preview = document.getElementById("photoPreview");
-
-  results.classList.add("hidden");
-
-  preview.innerHTML = "";
-
-  try {
-    for (let i = 0; i < 4; i++) {
-      for (let number = 3; number >= 1; number--) {
-        countdown.textContent = number;
-
-        await sleep(1000);
-      }
-
-      countdown.textContent = "♡";
-
-      const canvas = document.createElement("canvas");
-
-      canvas.width = video.videoWidth;
-
-      canvas.height = video.videoHeight;
-
-      const context = canvas.getContext("2d");
-
-      context.translate(canvas.width, 0);
-
-      context.scale(-1, 1);
-
-      context.drawImage(video, 0, 0);
-
-      const photo = canvas.toDataURL("image/png");
-
-      capturedPhotos.push(photo);
-
-      const img = document.createElement("img");
-
-      img.src = photo;
-
-      img.alt = `Photo ${i + 1}`;
-
-      preview.appendChild(img);
-
-      await sleep(500);
-    }
-
-    countdown.textContent = "";
-
-    results.classList.remove("hidden");
-
-    results.scrollIntoView({
-      behavior: "smooth",
-    });
-  } catch (error) {
-    console.error("Photobooth error:", error);
-  } finally {
-    isTakingPhotos = false;
-  }
-}
-
-// ==========================================
-// RETAKE PHOTOS
-// ==========================================
-
-function retakePhotos() {
-  if (isTakingPhotos) return;
-
-  capturedPhotos = [];
-
-  document.getElementById("photoPreview").innerHTML = "";
-
-  document.getElementById("photoResults").classList.add("hidden");
-
-  startPhotobooth();
-}
-
-// ==========================================
 // DOWNLOAD PHOTO STRIP
 // ==========================================
 
-async function downloadStrip() {
-  if (capturedPhotos.length !== 4) return;
-
-  const canvas = document.getElementById("photoCanvas");
-
+async function buildPhotoStrip(photos) {
+  if (photos.length !== 4) throw new Error("Four photos are needed.");
+  const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
-
   const width = 600;
-
   const height = 4 * 450 + 180;
-
   canvas.width = width;
-
   canvas.height = height;
 
   context.fillStyle = "#fff8f5";
-
   context.fillRect(0, 0, width, height);
-
   context.fillStyle = "#754b50";
-
   context.textAlign = "center";
-
   context.font = "bold 36px Georgia";
-
   context.fillText("LITTLE MEMORIES ♡", width / 2, 55);
-
   context.font = "20px Arial";
-
   context.fillText("A little moment to remember", width / 2, 95);
 
-  const images = capturedPhotos.map((src) => {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
+  const images = await Promise.all(photos.map(src => new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("Could not load a photo."));
+    image.src = src;
+  })));
+  images.forEach((image, index) => context.drawImage(image, 30, 130 + index * 450, 540, 405));
+  context.fillStyle = "#754b50";
+  context.font = "20px Georgia";
+  context.fillText("♡ Thank you for making memories ♡", width / 2, height - 25);
+  return canvas;
+}
 
-      img.onload = () => resolve(img);
-
-      img.onerror = reject;
-
-      img.src = src;
-    });
+function canvasToPng(canvas) {
+  return new Promise((resolve, reject) => {
+    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Could not create the strip.")), "image/png");
   });
+}
 
+async function saveCurrentStrip() {
+  const photos = capturedPhotos;
+  const message = document.getElementById("gallerySaveMessage");
+  if (photos.length !== 4 || savedPhotoSet === photos || savingPhotoSet === photos) return;
+  savingPhotoSet = photos;
+  if (message) message.textContent = "Saving to your local gallery…";
   try {
-    const loadedImages = await Promise.all(images);
+    const canvas = await buildPhotoStrip(photos);
+    await saveStrip(await canvasToPng(canvas));
+    if (capturedPhotos === photos) {
+      savedPhotoSet = photos;
+      if (message) message.textContent = "Saved to this browser's gallery.";
+    }
+  } catch (error) {
+    if (capturedPhotos === photos && message) {
+      message.textContent = error.message === "GALLERY_FULL"
+        ? "Your 15 slots are full. Delete a strip in Gallery, then try Save again."
+        : "Could not save locally. You can still download your strip.";
+    }
+  } finally {
+    if (savingPhotoSet === photos) savingPhotoSet = null;
+  }
+}
 
-    loadedImages.forEach((img, index) => {
-      const y = 130 + index * 450;
-
-      context.drawImage(img, 30, y, 540, 405);
-    });
-
-    context.fillStyle = "#754b50";
-
-    context.font = "20px Georgia";
-
-    context.fillText(
-      "♡ Thank you for making memories ♡",
-      width / 2,
-      height - 25,
-    );
-
+async function downloadStrip() {
+  if (capturedPhotos.length !== 4) return;
+  try {
+    const canvas = await buildPhotoStrip(capturedPhotos);
     const link = document.createElement("a");
-
     link.download = "little-memories-photostrip.png";
-
     link.href = canvas.toDataURL("image/png");
-
     link.click();
   } catch (error) {
     console.error("Download error:", error);
@@ -899,10 +824,12 @@ async function stopTogether() {
   const remoteVideo = document.getElementById("remoteVideo");
 
   if (localVideo) {
+    localVideo.classList.remove("is-live");
     localVideo.srcObject = null;
   }
 
   if (remoteVideo) {
+    remoteVideo.classList.remove("is-live");
     remoteVideo.srcObject = null;
   }
 
@@ -927,10 +854,13 @@ Object.assign(window, {
   stopCamera,
 
   startPhotobooth,
+  stopSet,
+  finishSet,
 
   retakePhotos,
 
   downloadStrip,
+  saveCurrentStrip,
 
   createRoom,
 

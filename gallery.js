@@ -1,0 +1,118 @@
+import { GALLERY_LIMIT, listStrips, deleteStrip } from "./gallery-store.js";
+
+const grid = document.getElementById("galleryGrid");
+const count = document.getElementById("galleryCount");
+const feedback = document.getElementById("galleryFeedback");
+let imageUrls = [];
+let renderVersion = 0;
+
+function makeEmptySlot(number) {
+  const slot = document.createElement("div");
+  slot.className = "gallery-slot empty-slot";
+  const label = document.createElement("span");
+  label.textContent = `Slot ${number}`;
+  slot.append(label);
+  return slot;
+}
+
+const dialog = document.getElementById("photoDialog");
+const dialogPhoto = document.getElementById("dialogPhoto");
+const dialogDate = document.getElementById("dialogDate");
+const dialogDownload = document.getElementById("dialogDownload");
+const dialogDelete = document.getElementById("dialogDelete");
+const dialogFeedback = document.getElementById("dialogFeedback");
+let selectedStrip = null;
+let dialogUrl = null;
+
+function formatDate(value) {
+  return new Date(value).toLocaleDateString(undefined, {
+    year: "numeric", month: "short", day: "numeric"
+  });
+}
+
+function openPreview(strip) {
+  if (dialogUrl) URL.revokeObjectURL(dialogUrl);
+  selectedStrip = strip;
+  dialogUrl = URL.createObjectURL(strip.blob);
+  dialogPhoto.src = dialogUrl;
+  dialogDownload.href = dialogUrl;
+  dialogDownload.download = `little-memories-${strip.id}.png`;
+  dialogDate.textContent = formatDate(strip.createdAt);
+  dialogFeedback.textContent = "";
+  dialogDelete.disabled = false;
+  dialog.showModal();
+}
+
+document.getElementById("closePhotoDialog").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", event => {
+  if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener("close", () => {
+  dialogPhoto.removeAttribute("src");
+  dialogDownload.removeAttribute("href");
+  if (dialogUrl) URL.revokeObjectURL(dialogUrl);
+  dialogUrl = null;
+  selectedStrip = null;
+});
+dialogDelete.addEventListener("click", async () => {
+  if (!selectedStrip || !window.confirm("Delete this photo strip from this browser? This cannot be undone.")) return;
+  const id = selectedStrip.id;
+  dialogDelete.disabled = true;
+  try {
+    await deleteStrip(id);
+    dialog.close();
+    feedback.textContent = "Photo strip deleted.";
+    await renderGallery();
+  } catch {
+    dialogFeedback.textContent = "Could not delete the strip. Please try again.";
+    dialogDelete.disabled = false;
+  }
+});
+
+function makePhotoSlot(strip, number) {
+  const card = document.createElement("article");
+  card.className = "gallery-slot filled-slot";
+  const url = URL.createObjectURL(strip.blob);
+  imageUrls.push(url);
+
+  const preview = document.createElement("button");
+  preview.type = "button";
+  preview.className = "slot-preview";
+  preview.setAttribute("aria-label", `Open photo strip ${number}`);
+  const image = document.createElement("img");
+  image.src = url;
+  image.alt = `Saved photo strip ${number}`;
+  preview.append(image);
+  preview.addEventListener("click", () => openPreview(strip));
+
+  const date = document.createElement("p");
+  date.className = "slot-date";
+  date.textContent = formatDate(strip.createdAt);
+  card.append(preview, date);
+  return card;
+}
+
+async function renderGallery() {
+  const version = ++renderVersion;
+  try {
+    const strips = await listStrips();
+    if (version !== renderVersion) return;
+    imageUrls.forEach(url => URL.revokeObjectURL(url));
+    imageUrls = [];
+    grid.replaceChildren();
+    count.textContent = `${strips.length} of ${GALLERY_LIMIT} slots used`;
+    for (let i = 0; i < GALLERY_LIMIT; i++) {
+      grid.append(i < strips.length ? makePhotoSlot(strips[i], i + 1) : makeEmptySlot(i + 1));
+    }
+    if (!strips.length) feedback.textContent = "Your completed Solo Booth strips will appear here.";
+  } catch {
+    if (version === renderVersion) {
+      count.textContent = "Local gallery is unavailable in this browser.";
+    }
+  }
+}
+
+window.addEventListener("focus", () => { void renderGallery(); });
+window.addEventListener("pagehide", () => imageUrls.forEach(url => URL.revokeObjectURL(url)));
+window.addEventListener("pageshow", event => { if (event.persisted) void renderGallery(); });
+void renderGallery();
