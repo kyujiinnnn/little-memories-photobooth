@@ -8,6 +8,8 @@ const status = document.getElementById('togetherCaptureStatus');
 const result = document.getElementById('togetherResult');
 const photo = document.getElementById('togetherPhoto');
 const download = document.getElementById('togetherDownload');
+const yourDownload = document.getElementById('yourStripDownload');
+const friendDownload = document.getElementById('friendStripDownload');
 const rounds = document.getElementById('togetherRounds');
 const count = document.getElementById('togetherRoundCount');
 const counters = [...studio.querySelectorAll('.together-countdown')];
@@ -51,6 +53,14 @@ window.addEventListener('together-remote-mirror', event => {
   remoteMirrored = event.detail === true;
   remote.classList.toggle('is-remote-mirrored', remoteMirrored);
 });
+window.addEventListener('together-view-sync', event => {
+  const messages = {
+    waiting: 'View sync waiting for your friend.',
+    connecting: 'Connecting view sync…',
+    synced: 'Friend’s Flip view is synced.'
+  };
+  document.getElementById('remoteViewStatus').textContent = messages[event.detail] || messages.waiting;
+});
 updateMirrorPreview();
 
 function drawVideo(context, video, x, mirrorView) {
@@ -85,33 +95,58 @@ function drawPair(context, pair, x, y, flip, gap = 0) {
   context.drawImage(pair, 0, 0, 640, 480, 0, 0, 640, 480);
   context.restore();
 }
+function buildPersonStrip(person) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 600;
+  canvas.height = 1980;
+  const context = canvas.getContext('2d');
+  context.fillStyle = colors[light];
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = '#754b50';
+  context.textAlign = 'center';
+  context.font = 'bold 36px Georgia';
+  context.fillText('LITTLE MEMORIES ♡', 300, 55);
+  context.font = '20px Arial';
+  context.fillText(person === 0 ? 'Your together strip' : "Friend’s together strip", 300, 95);
+  pairs.forEach((pair, index) => {
+    const y = 130 + index * 450;
+    context.save();
+    context.translate(30, y);
+    if (person === 0 && flipped[index]) {
+      context.translate(540, 0);
+      context.scale(-1, 1);
+    }
+    context.drawImage(pair, person * 640, 0, 640, 480, 0, 0, 540, 405);
+    context.restore();
+  });
+  context.font = '20px Georgia';
+  context.fillText('♡ Thank you for making memories ♡', 300, canvas.height - 25);
+  return canvas;
+}
 function renderResult() {
   if (running || !pairs.every(Boolean)) {
     result.classList.add('hidden');
     photo.removeAttribute('src');
     download.removeAttribute('href');
+    yourDownload.removeAttribute('href');
+    friendDownload.removeAttribute('href');
     return;
   }
+  const yourStrip = buildPersonStrip(0);
+  const friendStrip = buildPersonStrip(1);
   const canvas = document.createElement('canvas');
-  canvas.width = 1344;
-  canvas.height = 2066;
+  canvas.width = 1224;
+  canvas.height = 1980;
   const context = canvas.getContext('2d');
   context.fillStyle = colors[light];
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = '#603b3d';
-  context.textAlign = 'center';
-  context.font = 'bold 27px Georgia';
-  context.fillText('LITTLE MEMORIES · TOGETHER', 672, 43);
-  pairs.forEach((pair, index) => {
-    const y = 70 + index * 492;
-    drawPair(context, pair, 20, y, flipped[index], 24);
-  });
-  context.fillStyle = '#603b3d';
-  context.font = '18px Georgia';
-  context.fillText('♡  A moment together  ♡', 672, 2054);
+  context.drawImage(yourStrip, 0, 0);
+  context.drawImage(friendStrip, 624, 0);
   const url = canvas.toDataURL('image/png');
   photo.src = url;
   download.href = url;
+  yourDownload.href = yourStrip.toDataURL('image/png');
+  friendDownload.href = friendStrip.toDataURL('image/png');
   result.classList.remove('hidden');
 }
 function renderRounds() {

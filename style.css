@@ -1003,6 +1003,7 @@ h1 span {
 .mirror-option input { accent-color: #a96770; }
 #soloVideo.is-unmirrored, #localVideo.is-unmirrored { transform: none; }
 #remoteVideo.is-remote-mirrored { transform: scaleX(-1); }
+.view-sync-status { margin: 6px 0 0; color: #715b58; font-size: 12px; }
 .together-review { margin-top: 12px; text-align: left; padding: 14px; }
 .together-review h2 { display: flex; justify-content: space-between; align-items: center; }
 #togetherRoundCount { font: 700 13px 'DM Sans', sans-serif; color: #a15d64; }
@@ -1023,7 +1024,8 @@ h1 span {
 .together-round-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .together-round-actions button { padding: 5px 9px; font-size: 12px; }
 .together-round-actions button:disabled { opacity: .45; cursor: not-allowed; }
-.together-result img { width: min(100%, 440px); }
+.together-result img { width: min(100%, 600px); }
+.together-downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; }
 @media (max-width: 600px) {
     .together-rounds { grid-template-columns: 1fr; }
 }

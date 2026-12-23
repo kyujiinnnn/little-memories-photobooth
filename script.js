@@ -299,27 +299,38 @@ let viewChannel = null;
 function sendMirrorView() {
   if (viewChannel?.readyState !== "open") return;
   const mirrored = document.getElementById("togetherMirror").getAttribute("aria-pressed") === "true";
-  viewChannel.send(mirrored ? "mirror:1" : "mirror:0");
+  try {
+    viewChannel.send(mirrored ? "mirror:1" : "mirror:0");
+  } catch {
+    window.dispatchEvent(new CustomEvent("together-view-sync", { detail: "waiting" }));
+  }
 }
 
 function useViewChannel(channel) {
   if (channel.label !== "booth-view") return;
   viewChannel = channel;
-  channel.onopen = sendMirrorView;
+  const onOpen = () => {
+    if (channel !== viewChannel) return;
+    window.dispatchEvent(new CustomEvent("together-view-sync", { detail: "connecting" }));
+    sendMirrorView();
+  };
+  channel.onopen = onOpen;
   channel.onmessage = event => {
     if (channel !== viewChannel) return;
     if (event.data === "mirror:1" || event.data === "mirror:0") {
       window.dispatchEvent(new CustomEvent("together-remote-mirror", {
         detail: event.data === "mirror:1"
       }));
+      window.dispatchEvent(new CustomEvent("together-view-sync", { detail: "synced" }));
     }
   };
   channel.onclose = () => {
     if (channel !== viewChannel) return;
     viewChannel = null;
     window.dispatchEvent(new CustomEvent("together-remote-mirror", { detail: false }));
+    window.dispatchEvent(new CustomEvent("together-view-sync", { detail: "waiting" }));
   };
-  if (channel.readyState === "open") sendMirrorView();
+  if (channel.readyState === "open") onOpen();
 }
 
 window.addEventListener("together-mirror-change", sendMirrorView);
@@ -950,6 +961,7 @@ async function stopTogether() {
   viewChannel?.close();
   viewChannel = null;
   window.dispatchEvent(new CustomEvent("together-remote-mirror", { detail: false }));
+  window.dispatchEvent(new CustomEvent("together-view-sync", { detail: "waiting" }));
 
   resetVoice();
 

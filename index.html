@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Little Memories | Photobooth</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=view-sync-2" />
   </head>
   <body>
     <main class="home" id="home">
@@ -228,6 +228,7 @@
             <video id="remoteVideo" autoplay playsinline onplaying="this.classList.add('is-live')" onemptied="this.classList.remove('is-live')"></video>
             <span class="together-countdown" aria-hidden="true"></span>
           </div>
+          <p id="remoteViewStatus" class="view-sync-status" role="status">View sync waiting for your friend.</p>
         </article>
       </div>
       <section class="together-setting-card together-review" aria-labelledby="togetherReviewHeading">
@@ -250,13 +251,17 @@
       </details>
       <section id="togetherResult" class="together-setting-card together-result hidden" aria-labelledby="togetherResultHeading">
         <h2 id="togetherResultHeading">Your together strip · 8 photos</h2>
-        <img id="togetherPhoto" alt="Four rows of photos of both camera previews" />
-        <a id="togetherDownload" class="primary-btn" download="little-memories-together-strip.png">Download strip</a>
+        <img id="togetherPhoto" alt="Two vertical photo strips, each with four pictures" />
+        <div class="together-downloads">
+          <a id="togetherDownload" class="primary-btn" download="little-memories-together.png">Download both</a>
+          <a id="yourStripDownload" class="solo-text-btn" download="little-memories-your-strip.png">Your strip</a>
+          <a id="friendStripDownload" class="solo-text-btn" download="little-memories-friend-strip.png">Friend’s strip</a>
+        </div>
       </section>
       <button class="primary-btn solo-stop together-disconnect" type="button" onclick="stopTogether()">Disconnect</button>
     </section>
 
-    <script type="module" src="script.js"></script>
-    <script type="module" src="together-controls.js"></script>
+    <script type="module" src="script.js?v=view-sync-2"></script>
+    <script type="module" src="together-controls.js?v=view-sync-2"></script>
   </body>
 </html>
