@@ -8,125 +8,220 @@ const status = document.getElementById('togetherCaptureStatus');
 const result = document.getElementById('togetherResult');
 const photo = document.getElementById('togetherPhoto');
 const download = document.getElementById('togetherDownload');
+const rounds = document.getElementById('togetherRounds');
+const count = document.getElementById('togetherRoundCount');
 const counters = [...studio.querySelectorAll('.together-countdown')];
+const mirror = document.getElementById('togetherMirror');
 const colors = {
   natural: '#f5dfce', pink: '#ff8ab5', blue: '#75baff',
   lavender: '#b59aff', warm: '#ffb65e'
 };
 let light = 'natural';
-let timer = null;
+let mirrored = true;
+let pairs = Array(4).fill(null);
+let flipped = Array(4).fill(false);
+let running = false;
+let runId = 0;
 
 function camerasReady() {
-  return [local, remote].every(video => video.srcObject && video.classList.contains('is-live') && video.readyState >= 2 && video.videoWidth);
+  return [local, remote].every(video => video.srcObject &&
+    video.classList.contains('is-live') && video.readyState >= 2 && video.videoWidth);
 }
-
 function showCount(value = '') {
   counters.forEach(counter => { counter.textContent = value; });
 }
-
 function updateControls() {
-  const ready = camerasReady();
-  start.disabled = !ready || timer !== null;
-  cancel.disabled = timer === null;
-  delay.disabled = timer !== null;
-  if (!ready && timer === null) status.textContent = 'Connect both cameras to take a photo.';
-  else if (ready && timer === null && !status.dataset.captured) status.textContent = 'Both cameras are ready.';
+  const complete = pairs.every(Boolean);
+  start.disabled = !camerasReady() || running || complete;
+  cancel.disabled = !running;
+  delay.disabled = running;
+  count.textContent = pairs.filter(Boolean).length + ' / 4';
 }
-
-function stopTimer(message) {
-  if (timer !== null) clearInterval(timer);
-  timer = null;
-  showCount();
-  if (message) status.textContent = message;
-  updateControls();
+function updateMirrorPreview() {
+  local.classList.toggle('is-unmirrored', !mirrored);
+  mirror.setAttribute('aria-pressed', String(mirrored));
 }
+mirror.addEventListener('click', () => { mirrored = !mirrored; updateMirrorPreview(); });
+updateMirrorPreview();
 
-function drawVideo(context, video, x, mirrored) {
+function drawVideo(context, video, x, mirrorView) {
   const width = 640, height = 480;
   const scale = Math.max(width / video.videoWidth, height / video.videoHeight);
   const w = video.videoWidth * scale, h = video.videoHeight * scale;
   context.save();
   context.beginPath();
-  context.rect(x, 75, width, height);
+  context.rect(x, 0, width, height);
   context.clip();
-  if (mirrored) {
-    context.translate(x + width, 75);
-    context.scale(-1, 1);
-  } else context.translate(x, 75);
+  context.translate(mirrorView ? x + width : x, 0);
+  if (mirrorView) context.scale(-1, 1);
   context.drawImage(video, (width - w) / 2, (height - h) / 2, w, h);
   context.restore();
 }
-
-function capture() {
+function capturePair() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1280;
+  canvas.height = 480;
+  const context = canvas.getContext('2d');
+  drawVideo(context, local, 0, mirrored);
+  drawVideo(context, remote, 640, false);
+  return canvas;
+}
+function drawPair(context, pair, x, y, flip, gap = 0) {
+  context.drawImage(pair, 0, 0, 640, 480, x, y, 640, 480);
+  context.drawImage(pair, 640, 0, 640, 480, x + 640 + gap, y, 640, 480);
+  if (!flip) return;
+  context.save();
+  context.translate(x + 640, y);
+  context.scale(-1, 1);
+  context.drawImage(pair, 0, 0, 640, 480, 0, 0, 640, 480);
+  context.restore();
+}
+function renderResult() {
+  if (running || !pairs.every(Boolean)) {
+    result.classList.add('hidden');
+    photo.removeAttribute('src');
+    download.removeAttribute('href');
+    return;
+  }
   const canvas = document.createElement('canvas');
   canvas.width = 1344;
-  canvas.height = 595;
+  canvas.height = 2066;
   const context = canvas.getContext('2d');
   context.fillStyle = colors[light];
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = '#603b3d';
   context.textAlign = 'center';
   context.font = 'bold 27px Georgia';
-  context.fillText('LITTLE MEMORIES · TOGETHER', canvas.width / 2, 43);
-  drawVideo(context, local, 20, true);
-  drawVideo(context, remote, 684, false);
+  context.fillText('LITTLE MEMORIES · TOGETHER', 672, 43);
+  pairs.forEach((pair, index) => {
+    const y = 70 + index * 492;
+    drawPair(context, pair, 20, y, flipped[index], 24);
+  });
+  context.fillStyle = '#603b3d';
   context.font = '18px Georgia';
-  context.fillText('♡  A moment together  ♡', canvas.width / 2, 580);
+  context.fillText('♡  A moment together  ♡', 672, 2054);
   const url = canvas.toDataURL('image/png');
   photo.src = url;
   download.href = url;
   result.classList.remove('hidden');
-  status.dataset.captured = 'true';
 }
-
+function renderRounds() {
+  rounds.replaceChildren();
+  pairs.forEach((pair, index) => {
+    const card = document.createElement('article');
+    card.className = 'together-round';
+    const title = document.createElement('h3');
+    title.textContent = 'Round ' + (index + 1);
+    card.append(title);
+    if (pair) {
+      const preview = document.createElement('canvas');
+      preview.width = 640;
+      preview.height = 240;
+      const context = preview.getContext('2d');
+      context.scale(.5, .5);
+      drawPair(context, pair, 0, 0, flipped[index]);
+      preview.setAttribute('aria-label', 'Photos from round ' + (index + 1));
+      card.append(preview);
+    } else {
+      const waiting = document.createElement('p');
+      waiting.textContent = 'Waiting for two photos';
+      card.append(waiting);
+    }
+    const actions = document.createElement('div');
+    actions.className = 'together-round-actions';
+    function addButton(label, disabled, action) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'solo-text-btn';
+      button.textContent = label;
+      button.disabled = disabled;
+      button.addEventListener('click', action);
+      actions.append(button);
+    }
+    addButton(pair ? 'Retake' : 'Take', running || !camerasReady(), () => void runRounds([index]));
+    addButton('Delete', running || !pair, () => {
+      pairs[index] = null;
+      flipped[index] = false;
+      status.textContent = 'Round deleted. Take it again when ready.';
+      renderAll();
+    });
+    addButton('Flip my photo', running || !pair, () => {
+      flipped[index] = !flipped[index];
+      renderAll();
+    });
+    card.append(actions);
+    rounds.append(card);
+  });
+}
+function renderAll() {
+  updateControls();
+  renderRounds();
+  renderResult();
+}
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+function stopTimer(message) {
+  runId++;
+  running = false;
+  showCount();
+  if (message) status.textContent = message;
+  renderAll();
+}
+async function runRounds(indices) {
+  if (running || !camerasReady() || !indices.length) return;
+  const current = ++runId;
+  running = true;
+  renderAll();
+  try {
+    for (const index of indices) {
+      for (let seconds = Number(delay.value); seconds > 0; seconds--) {
+        if (current !== runId) return;
+        if (!camerasReady()) {
+          stopTimer('A camera disconnected. Reconnect before continuing.');
+          return;
+        }
+        status.textContent = 'Round ' + (index + 1) + ' in ' + seconds + ' seconds.';
+        showCount(seconds);
+        await wait(1000);
+      }
+      if (current !== runId) return;
+      if (!camerasReady()) {
+        stopTimer('A camera disconnected. Reconnect before continuing.');
+        return;
+      }
+      pairs[index] = capturePair();
+      flipped[index] = false;
+      showCount('♡');
+      renderRounds();
+      await wait(400);
+    }
+    if (current === runId) {
+      stopTimer(pairs.every(Boolean) ? 'All 8 photos are ready to download.' : 'Round ready.');
+      if (pairs.every(Boolean)) result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  } catch {
+    if (current === runId) stopTimer('Could not capture this round. Please try again.');
+  }
+}
 start.addEventListener('click', () => {
-  if (!camerasReady() || timer !== null) return;
-  let seconds = Number(delay.value);
-  status.textContent = `Photo in ${seconds} seconds.`;
-  showCount(seconds);
-  timer = setInterval(() => {
-    if (!camerasReady()) {
-      stopTimer('Timer stopped because a camera disconnected.');
-      return;
-    }
-    seconds--;
-    if (seconds > 0) {
-      showCount(seconds);
-      status.textContent = `Photo in ${seconds} seconds.`;
-      return;
-    }
-    try {
-      capture();
-      stopTimer('Photo ready to download.');
-      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    } catch {
-      stopTimer('Could not capture the photo. Please try again.');
-    }
-  }, 1000);
-  updateControls();
+  const missing = pairs.flatMap((pair, index) => pair ? [] : [index]);
+  void runRounds(missing);
 });
-cancel.addEventListener('click', () => stopTimer('Timer canceled.'));
-
-function resetTimer() {
-  delete status.dataset.captured;
-  result.classList.add('hidden');
-  photo.removeAttribute('src');
-  download.removeAttribute('href');
-  stopTimer();
+cancel.addEventListener('click', () => stopTimer('Set stopped. Your completed rounds are kept.'));
+function reset() {
+  pairs = Array(4).fill(null);
+  flipped = Array(4).fill(false);
+  stopTimer('Connect both cameras to start a set.');
 }
-studio.querySelector('.back').addEventListener('click', resetTimer);
-studio.querySelector('.together-disconnect').addEventListener('click', resetTimer);
+studio.querySelector('.back').addEventListener('click', reset);
+studio.querySelector('.together-disconnect').addEventListener('click', reset);
 const observer = new MutationObserver(() => {
-  if (timer !== null && !camerasReady()) stopTimer('Timer stopped because a camera disconnected.');
-  updateControls();
+  if (running && !camerasReady()) stopTimer('A camera disconnected. Reconnect before continuing.');
+  else renderAll();
 });
 [local, remote].forEach(video => {
   observer.observe(video, { attributes: true, attributeFilter: ['class'] });
-  video.addEventListener('loadeddata', updateControls);
-  video.addEventListener('playing', updateControls);
-  video.addEventListener('emptied', updateControls);
+  ['loadeddata', 'playing', 'emptied'].forEach(event => video.addEventListener(event, renderAll));
 });
-
 function applyLight() {
   studio.style.setProperty('--light-color', colors[light]);
   studio.style.setProperty('--light-strength', Number(document.getElementById('lightStrength').value) / 100);
@@ -135,8 +230,12 @@ function applyLight() {
   });
 }
 studio.querySelectorAll('[data-light]').forEach(button => {
-  button.addEventListener('click', () => { light = button.dataset.light; applyLight(); });
+  button.addEventListener('click', () => {
+    light = button.dataset.light;
+    applyLight();
+    renderResult();
+  });
 });
 document.getElementById('lightStrength').addEventListener('input', applyLight);
 applyLight();
-updateControls();
+renderAll();

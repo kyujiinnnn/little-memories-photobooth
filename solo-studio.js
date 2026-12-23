@@ -7,6 +7,14 @@ let finished = false;
 
 const element = id => document.getElementById(id);
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+const mirror = element("soloMirror");
+let mirrored = true;
+function updateMirrorPreview() {
+  element("soloVideo").classList.toggle("is-unmirrored", !mirrored);
+  mirror.setAttribute("aria-pressed", String(mirrored));
+}
+mirror.addEventListener("click", () => { mirrored = !mirrored; updateMirrorPreview(); });
+updateMirrorPreview();
 
 export function configureSoloStudio(config) {
   options = config;
@@ -57,10 +65,38 @@ export function refreshSoloStudio() {
     remove.textContent = "Delete";
     remove.disabled = !photo || running || finished;
     remove.addEventListener("click", () => deleteShot(index));
-    controls.append(title, retake, remove);
+    const flip = document.createElement("button");
+    flip.type = "button";
+    flip.textContent = "Flip";
+    flip.disabled = !photo || running || finished;
+    flip.addEventListener("click", () => { void flipShot(index); });
+    controls.append(title, retake, remove, flip);
     row.append(preview, controls);
     list.append(row);
   });
+}
+
+async function flipShot(index) {
+  const original = shots[index];
+  if (!original || running || finished) return;
+  try {
+    const image = new Image();
+    image.src = original;
+    await image.decode();
+    if (shots[index] !== original || running || finished) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const context = canvas.getContext("2d");
+    context.translate(canvas.width, 0);
+    context.scale(-1, 1);
+    context.drawImage(image, 0, 0);
+    shots[index] = canvas.toDataURL("image/png");
+    setSoloStatus("Shot " + (index + 1) + " flipped.");
+    refreshSoloStudio();
+  } catch {
+    setSoloStatus("Could not flip this shot. Please try again.");
+  }
 }
 
 export function stopSet() {
@@ -98,8 +134,10 @@ function captureFrame() {
   const scale = Math.max(800 / video.videoWidth, 600 / video.videoHeight);
   const width = video.videoWidth * scale;
   const height = video.videoHeight * scale;
-  context.translate(800, 0);
-  context.scale(-1, 1);
+  if (mirrored) {
+    context.translate(800, 0);
+    context.scale(-1, 1);
+  }
   context.drawImage(video, (800 - width) / 2, (600 - height) / 2, width, height);
   return canvas.toDataURL("image/png");
 }

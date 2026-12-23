@@ -144,6 +144,7 @@
             <video id="soloVideo" autoplay playsinline muted></video>
             <p id="cameraMessage">Turn on your camera to begin.</p>
             <div id="countdown" aria-hidden="true"></div>
+            <button class="camera-flip-button" id="soloMirror" type="button" aria-pressed="true">🔄 Flip view</button>
           </div>
           <p id="soloStatus" class="solo-status" role="status">Turn on your camera, then start your set.</p>
           <div class="solo-controls">
@@ -186,7 +187,7 @@
           <option value="5" selected>5 sec</option>
           <option value="10">10 sec</option>
         </select>
-        <button class="primary-btn" id="togetherCapture" type="button" disabled>📸 Take Picture</button>
+        <button class="primary-btn" id="togetherCapture" type="button" disabled>📸 Take 8 Photos</button>
         <button class="solo-text-btn" id="togetherCancel" type="button" disabled>Cancel</button>
         <p id="togetherCaptureStatus" role="status">Connect both cameras to take a photo.</p>
       </section>
@@ -217,6 +218,7 @@
             <div class="together-placeholder"><span aria-hidden="true">📷</span><p>Your camera will appear here</p></div>
             <video id="localVideo" autoplay playsinline muted onplaying="this.classList.add('is-live')" onemptied="this.classList.remove('is-live')"></video>
             <span class="together-countdown" aria-hidden="true"></span>
+            <button class="camera-flip-button" id="togetherMirror" type="button" aria-pressed="true">🔄 Flip view</button>
           </div>
         </article>
         <article class="together-camera-card">
@@ -228,6 +230,11 @@
           </div>
         </article>
       </div>
+      <section class="together-setting-card together-review" aria-labelledby="togetherReviewHeading">
+        <h2 id="togetherReviewHeading">Your 4 rounds <span id="togetherRoundCount">0 / 4</span></h2>
+        <p>Each round takes one photo of each person.</p>
+        <div id="togetherRounds" class="together-rounds"></div>
+      </section>
       <details class="together-lighting together-setting-card">
           <summary>💡 Screen lighting</summary>
           <p>Choose a glow for your booth background.</p>
@@ -242,9 +249,9 @@
           <input id="lightStrength" type="range" min="0" max="100" value="55" />
       </details>
       <section id="togetherResult" class="together-setting-card together-result hidden" aria-labelledby="togetherResultHeading">
-        <h2 id="togetherResultHeading">Your together photo</h2>
-        <img id="togetherPhoto" alt="Combined photo of both camera previews" />
-        <a id="togetherDownload" class="primary-btn" download="little-memories-together.png">Download photo</a>
+        <h2 id="togetherResultHeading">Your together strip · 8 photos</h2>
+        <img id="togetherPhoto" alt="Four rows of photos of both camera previews" />
+        <a id="togetherDownload" class="primary-btn" download="little-memories-together-strip.png">Download strip</a>
       </section>
       <button class="primary-btn solo-stop together-disconnect" type="button" onclick="stopTogether()">Disconnect</button>
     </section>
