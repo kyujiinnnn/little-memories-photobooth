@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decorate your strip · Little Memories</title>
+    <link rel="stylesheet" href="style.css?v=right-side-decoration-tabs-1" />
+  </head>
+  <body class="decorate-page">
+    <main class="decorate-shell">
+      <a id="decorateBack" class="back" href="gallery.html">← Back</a>
+      <p class="eyebrow">Little Memories</p>
+      <h1>Decorate your strip</h1>
+      <p id="decorateStatus" role="status">Loading your strip…</p>
+    <dialog id="galleryEditor" class="gallery-editor" aria-labelledby="editorTitle">
+      <div class="photo-dialog-header">
+        <h2 id="editorTitle">Decorate your strip</h2>
+        <button id="editorClose" class="dialog-close" type="button" aria-label="Close editor">×</button>
+      </div>
+      <div class="editor-layout">
+        <div class="editor-preview"><canvas id="editorCanvas" aria-label="Photo strip preview"></canvas></div>
+        <div class="editor-tools">
+          <nav class="decorate-tabs" aria-label="Decoration options">
+            <button type="button" data-decoration-tab="sticker" aria-pressed="true">Sticker</button>
+            <button type="button" data-decoration-tab="background" aria-pressed="false">Background</button>
+            <button type="button" data-decoration-tab="border" aria-pressed="false">Border</button>
+          </nav>
+          <section class="asset-library" aria-labelledby="assetLibraryTitle">
+            <h3 id="assetLibraryTitle">Sticker, Frame &amp; Background Library</h3>
+            <label for="assetType">Upload as</label>
+            <select id="assetType"><option value="sticker">Sticker</option><option value="frame">Frame</option><option value="background">Background</option></select>
+            <input id="assetUpload" type="file" accept="image/*" />
+            <label class="asset-option"><input id="assetRemoveBackground" type="checkbox" checked /><span>Automatically remove plain sticker backgrounds</span></label>
+            <small class="asset-hint">Runs in your browser. Works best with a solid or white background.</small>
+            <button id="assetAdd" class="solo-text-btn" type="button">Add to library</button>
+            <p id="assetStatus" role="status"></p>
+            <div id="assetGrid" class="asset-grid"></div>
+            <dialog id="assetPreview" class="asset-preview" aria-label="Decoration preview">
+              <img id="assetPreviewImage" alt="Decoration preview" />
+              <p id="assetPreviewName"></p>
+              <div class="editor-actions">
+                <button id="assetUse" class="booth-btn" type="button">Use in strip</button>
+                <button id="assetDelete" class="solo-text-btn" type="button">Delete</button>
+                <button id="assetClose" class="solo-text-btn" type="button">Close</button>
+              </div>
+            </dialog>
+          </section>
+          <section id="borderControls" class="decorate-panel" hidden>
+          <label for="editorFrame">Frame style</label>
+          <select id="editorFrame">
+            <option value="none">Original</option>
+            <option value="pink">Pink</option>
+            <option value="lavender">Lavender</option>
+            <option value="mint">Mint</option>
+            <option value="vintage">Vintage</option>
+            <option value="design">Decorate your own</option>
+          </select>
+          <div id="editorFrameDesigner" class="frame-designer" hidden>
+            <label for="editorFrameColor">Frame color</label>
+            <input id="editorFrameColor" type="color" value="#eaa3b4" />
+            <input id="editorFrameHex" type="text" aria-label="Frame HEX color" maxlength="7" value="#eaa3b4" />
+            <label for="editorAccentColor">Accent color</label>
+            <input id="editorAccentColor" type="color" value="#fff0f4" />
+            <input id="editorAccentHex" type="text" aria-label="Accent HEX color" maxlength="7" value="#fff0f4" />
+            <label for="editorPattern">Pattern</label>
+            <select id="editorPattern">
+              <option value="solid">Solid</option>
+              <option value="double">Double line</option>
+              <option value="dots">Dots</option>
+              <option value="hearts">Hearts</option>
+              <option value="stars">Stars</option>
+              <option value="flowers">Flowers</option>
+            </select>
+            <label for="editorFrameWidth">Frame thickness</label>
+            <input id="editorFrameWidth" type="range" min="0" max="12" value="5" />
+            <label><input id="editorEachPhoto" type="checkbox" /> Frame each photo</label>
+            <label for="editorPhotoPattern">Photo border pattern</label>
+            <select id="editorPhotoPattern">
+              <option value="hearts">Hearts</option><option value="stars">Stars</option>
+              <option value="flowers">Flowers</option><option value="dots">Dots</option>
+              <option value="solid">Solid</option><option value="double">Double line</option>
+            </select>
+          </div>
+          <button id="editorRemoveFrame" class="solo-text-btn" type="button" disabled>Remove custom frame</button>
+          <label for="editorFrameFit">Frame fit</label>
+          <select id="editorFrameFit"><option value="contain">Fit entire image</option><option value="cover">Fill and crop</option><option value="stretch">Stretch to strip</option></select>
+          <p id="editorFrameStatus">Transparent PNG recommended. The frame fills the entire strip.</p>
+          </section>
+          <section id="backgroundControls" class="decorate-panel" hidden>
+            <label><input id="editorChangeBackground" type="checkbox" /> Change strip background</label>
+            <label for="editorBackgroundColor">Background color</label>
+            <input id="editorBackgroundColor" type="color" value="#fff8f5" />
+            <input id="editorBackgroundHex" type="text" aria-label="Background HEX color" maxlength="7" value="#fff8f5" />
+            <label for="editorBackgroundFit">Background fit</label>
+            <select id="editorBackgroundFit"><option value="cover">Fill and crop</option><option value="contain">Fit entire image</option><option value="stretch">Stretch</option></select>
+            <button id="editorRemoveBackground" class="solo-text-btn" type="button" disabled>Remove background image</button>
+          </section>
+          <p>Drag to move · pull a corner dot to resize · use the top handle to rotate.</p>
+          <label for="editorSize" hidden>Selected size</label>
+          <input id="editorSize" type="range" min="50" max="200" value="100" hidden />
+          <label for="editorRotation" hidden>Rotation</label>
+          <input id="editorRotation" type="range" min="-180" max="180" value="0" hidden />
+          <div class="editor-actions">
+            <button id="editorRemove" class="solo-text-btn" type="button">Remove selected</button>
+            <button id="editorReset" class="solo-text-btn" type="button">Clear decorations</button>
+          </div>
+          <button id="editorSave" class="booth-btn" type="button">Save edit</button>
+          <p id="editorStatus" role="status"></p>
+        </div>
+      </div>
+    </dialog>
+    </main>
+    <script type="module" src="decorate.js?v=right-side-decoration-tabs-1"></script>
+  </body>
+</html>

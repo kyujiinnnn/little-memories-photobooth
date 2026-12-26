@@ -1,0 +1,3843 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fff8f5;
+    color: #623d40;
+    min-height: 100vh;
+}
+
+.home {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+header {
+    padding: 28px 8%;
+}
+
+.brand {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #a36b70;
+}
+
+.welcome {
+    max-width: 850px;
+    margin: 75px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #b27d80;
+    letter-spacing: 2px;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+h1 span {
+    color: #cf9299;
+}
+
+.subtitle {
+    color: #987c7d;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.mode-container {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.mode-card {
+    width: 260px;
+    padding: 30px 20px;
+    background: white;
+    border: 1px solid #f0dcd9;
+    border-radius: 20px;
+    color: #623d40;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.mode-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px #d9b5b533;
+    border-color: #d69ba2;
+}
+
+.mode-icon {
+    font-size: 42px;
+}
+
+.mode-card h2 {
+    font-family: 'Playfair Display', serif;
+    margin: 16px 0 8px;
+}
+
+.mode-card p {
+    font-size: 13px;
+    color: #a38b8b;
+}
+
+.arrow {
+    display: inline-block;
+    margin-top: 22px;
+    color: #c17f87;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 65px;
+    color: #b89c9d;
+    font-size: 12px;
+}
+
+.decoration {
+    position: absolute;
+    top: 180px;
+    left: 8%;
+    color: #e7b6b8;
+    font-size: 45px;
+}
+
+.star {
+    left: auto;
+    right: 10%;
+    top: 350px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.camera-page {
+    min-height: 100vh;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.camera-page h1 {
+    font-size: 45px;
+}
+
+.back {
+    display: block;
+    background: none;
+    border: none;
+    color: #a36b70;
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 35px;
+}
+
+.camera-box {
+    width: min(90%, 550px);
+    height: 350px;
+    margin: 30px auto;
+    background: #f0e4e1;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.camera-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+.camera-box p {
+    position: absolute;
+    color: #805e60;
+    font-size: 13px;
+    background: #fff8f5cc;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.primary-btn {
+    background: #c7838b;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 8px;
+    font-family: inherit;
+}
+
+.primary-btn:hover {
+    background: #a96770;
+}
+
+.room-options {
+    margin: 40px auto;
+    max-width: 400px;
+}
+
+.join-box {
+    margin-top: 25px;
+}
+
+.join-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e8c9c9;
+    border-radius: 12px;
+    outline: none;
+    text-align: center;
+}
+
+#roomMessage {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #a36b70;
+}
+
+@media (max-width: 600px) {
+    .welcome {
+        margin-top: 45px;
+    }
+
+    .mode-card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .camera-box {
+        height: 280px;
+    }
+}
+
+
+/* PHOTOBOOTH FEATURES */
+
+.photo-controls {
+    margin: 20px auto;
+    max-width: 650px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.camera-box {
+    position: relative;
+}
+
+#countdown {
+    position: absolute;
+    color: white;
+    font-size: 100px;
+    font-weight: bold;
+    text-shadow: 0 3px 15px #000;
+    z-index: 5;
+}
+
+.photo-results {
+    max-width: 600px;
+    margin: 45px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 20px;
+}
+
+.photo-results h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.photo-preview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.photo-preview img {
+    width: 100%;
+    border-radius: 10px;
+    border: 5px solid #f5e5e3;
+    object-fit: cover;
+}
+
+
+/* Little Memories homepage */
+*, *::before, *::after { box-sizing: border-box; }
+
+.home {
+    min-height: 100vh;
+    color: #603b3d;
+    background:
+      radial-gradient(ellipse at 12% 29%, #f8e5dc 0%, transparent 36%),
+      radial-gradient(ellipse at 90% 76%, #f7dfe1 0%, transparent 39%),
+      linear-gradient(135deg, #fff8ef, #fffaf5 52%, #faebe7);
+    overflow: hidden;
+    position: relative;
+}
+.art-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.site-header {
+    position: relative;
+    z-index: 2;
+    min-height: 64px;
+    padding: 0 max(5%, calc((100% - 940px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #fffaf4cc;
+    border-bottom: 1px solid #e9d9d0;
+}
+.brand {
+    color: #75494b;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.site-nav { display: flex; align-items: center; gap: 23px; }
+.site-nav a, .site-nav button {
+    border: 0;
+    background: transparent;
+    color: #66494a;
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.site-nav .nav-cta {
+    border: 1px solid #dfb7a9;
+    border-radius: 24px;
+    padding: 8px 15px;
+    font-weight: 600;
+}
+.site-nav a:hover, .site-nav button:hover, .text-action:hover { color: #b85e6b; }
+.welcome {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 770px);
+    max-width: none;
+    margin: 0 auto;
+    padding: 62px 22px 24px;
+    text-align: center;
+}
+.eyebrow { font-size: 13px; color: #b65f59; letter-spacing: 1.3px; font-weight: 600; }
+.welcome h1 {
+    position: relative;
+    display: inline-block;
+    margin: 14px 0 12px;
+    color: #603536;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(35px, 4.5vw, 56px);
+    line-height: 1.13;
+    letter-spacing: -1.5px;
+}
+.title-spark { position: absolute; right: -23px; top: 0; color: #e9aca0; font-size: 23px; }
+.subtitle { color: #715b58; font-size: 17px; line-height: 1.5; margin: 0 0 34px; }
+.mode-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.mode-card {
+    width: auto;
+    min-width: 0;
+    padding: 19px 24px 22px;
+    text-align: left;
+    border: 1px solid #e6ccc2;
+    border-top: 7px solid #eea18c;
+    border-radius: 15px;
+    background: #fffdfb;
+    box-shadow: 0 8px 16px #87574a20;
+    cursor: default;
+    transition: transform .2s, box-shadow .2s;
+}
+.mode-card:hover { transform: translateY(-3px); box-shadow: 0 12px 22px #87574a27; }
+.together-card { border-top-color: #e99bad; }
+.card-art { position: relative; height: 112px; margin-bottom: 6px; }
+.card-art::before {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    left: 10px;
+    top: 13px;
+    border-radius: 50%;
+    background: #f9e5da;
+}
+.together-card .card-art::before { background: #fae0e5; }
+.art-main { position: absolute; width: 102px; height: 79px; left: 4px; top: 10px; transform: rotate(-7deg); }
+.together-card .art-main { transform: rotate(-4deg); }
+.art-strip { position: absolute; width: 64px; height: 110px; right: 4px; top: 0; transform: rotate(8deg); filter: drop-shadow(2px 3px 2px #ac766c35); }
+.together-card .art-strip { transform: rotate(7deg); }
+.art-spark { position: absolute; left: 102px; top: 5px; color: #dfa391; font-size: 19px; }
+.mode-card h2 {
+    margin: 0 0 5px;
+    color: #593536;
+    font: 700 22px/1.25 'Playfair Display', Georgia, serif;
+}
+.mode-card p { color: #665351; font-size: 14px; line-height: 1.45; min-height: 42px; }
+.card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 13px; }
+.booth-btn {
+    border: 0;
+    border-radius: 25px;
+    padding: 10px 15px;
+    background: #dd806a;
+    color: #fff;
+    font: 700 13px 'DM Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 3px 7px #a6605433;
+}
+.together-card .booth-btn { background: #d86e88; }
+.booth-btn:hover { filter: brightness(.94); }
+.text-action { border: 0; background: none; color: #aa5358; font: 600 13px 'DM Sans', sans-serif; cursor: pointer; }
+.how-strip {
+    margin: 34px auto 0;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 15px;
+    border: 1px solid #e5c8bd;
+    border-radius: 9px;
+    background: #fff7ef99;
+    color: #684748;
+    font-size: 12px;
+}
+.how-strip svg { width: 32px; height: 39px; flex: 0 0 32px; transform: rotate(-10deg); }
+.how-strip svg:last-child { transform: rotate(10deg); }
+.how-strip p { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px 12px; }
+.home-footer { margin-top: 27px; font-size: 12px; color: #876f6c; }
+.home-decor { position: absolute; inset: 64px 0 0; pointer-events: none; color: #e5ada1; opacity: .72; }
+.home-decor > * { position: absolute; }
+.deco-heart { top: 16%; left: 14%; font-size: 34px; transform: rotate(-13deg); }
+.deco-spark { top: 38%; right: 11%; font-size: 30px; }
+.deco-camera { top: 11%; right: 15%; width: 63px; height: 48px; transform: rotate(15deg); opacity: .65; }
+.deco-film-one { top: 57%; left: 10%; width: 47px; height: 34px; transform: rotate(-29deg); }
+.deco-film-two { top: 70%; right: 10%; width: 57px; height: 41px; transform: rotate(24deg); }
+.deco-small { top: 37%; left: 7%; font-size: 23px; }
+.home-dialog {
+    width: min(90vw, 380px);
+    margin: auto;
+    padding: 24px;
+    border: 1px solid #e6ccc2;
+    border-radius: 18px;
+    background: #fffaf5;
+    color: #603b3d;
+    text-align: center;
+    box-shadow: 0 12px 36px #56342d35;
+}
+.home-dialog::backdrop { background: #50343566; }
+.home-dialog h2 { font-family: 'Playfair Display', Georgia, serif; margin-bottom: 12px; }
+.home-dialog p { line-height: 1.5; margin: 10px 0 18px; }
+.gallery-art { width: 56px; height: 98px; }
+:focus-visible { outline: 2px solid #9c5862; outline-offset: 3px; }
+
+@media (max-width: 800px) {
+    .home-decor { opacity: .35; }
+    .deco-camera, .deco-film-two { display: none; }
+    .site-header { padding: 12px 5%; }
+    .site-nav { gap: 13px; }
+}
+@media (max-width: 620px) {
+    .site-header { flex-direction: column; gap: 10px; padding: 14px 12px 10px; }
+    .brand { font-size: 15px; }
+    .site-nav { gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .site-nav a, .site-nav button { font-size: 12px; }
+    .site-nav .nav-cta { padding: 5px 10px; }
+    .welcome { padding: 39px 18px 24px; margin: 0 auto; }
+    .welcome h1 { letter-spacing: -1px; }
+    .subtitle { font-size: 15px; margin-bottom: 24px; }
+    .mode-container { grid-template-columns: 1fr; gap: 16px; max-width: 370px; margin: auto; }
+    .mode-card { max-width: none; width: 100%; }
+    .home-decor { display: none; }
+    .how-strip { margin-top: 23px; }
+    .how-strip svg { width: 24px; height: 32px; flex-basis: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mode-card { transition: none; }
+    .mode-card:hover { transform: none; }
+}
+
+@media (max-width: 620px) {
+    .title-spark { display: none; }
+}
+
+/* Standalone pages */
+.site-nav a[aria-current="page"] { color: #a4525b; font-weight: 700; }
+.how-strip a { color: inherit; text-decoration-color: #d7a19a; text-underline-offset: 3px; }
+.info-page { display: flex; flex-direction: column; }
+.info-content {
+    width: min(100% - 36px, 720px);
+    margin: 0 auto;
+    padding: 62px 0 36px;
+    text-align: center;
+}
+.info-content h1 { color: #603536; font-size: clamp(36px, 5vw, 56px); margin: 12px 0; }
+.info-intro { color: #715b58; font-size: 17px; line-height: 1.5; margin-bottom: 30px; }
+.info-panel, .gallery-sample, .steps-list li {
+    background: #fffdfb;
+    border: 1px solid #e6ccc2;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px #87574a16;
+    padding: 22px;
+    text-align: left;
+}
+.info-content h2 { color: #593536; font: 700 22px/1.25 'Playfair Display', Georgia, serif; margin-bottom: 7px; }
+.info-content p:not(.eyebrow):not(.info-intro) { color: #665351; line-height: 1.55; }
+.info-panel p + p { margin-top: 10px; }
+.gallery-sample { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.gallery-sample .gallery-art { width: 75px; height: 132px; flex: 0 0 75px; transform: rotate(-5deg); }
+.steps-list { list-style: none; counter-reset: steps; display: grid; gap: 12px; text-align: left; }
+.steps-list li { counter-increment: steps; position: relative; padding-left: 65px; }
+.steps-list li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 20px;
+    top: 22px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f6dfd8;
+    color: #875154;
+    font-weight: 700;
+}
+.info-link { display: inline-block; margin-top: 24px; text-decoration: none; }
+.info-footer { margin-top: auto; padding: 20px; text-align: center; color: #876f6c; font-size: 12px; }
+@media (max-width: 620px) {
+    .info-content { padding-top: 36px; }
+    .gallery-sample { gap: 15px; padding: 16px; }
+    .gallery-sample .gallery-art { width: 55px; height: 98px; flex-basis: 55px; }
+}
+
+/* Local photo gallery */
+.local-gallery { width: min(100% - 36px, 1000px); }
+.gallery-count { font-weight: 700; color: #875154; margin-bottom: 8px; }
+.gallery-feedback, .gallery-note, .gallery-save-message { color: #715b58; line-height: 1.5; }
+.gallery-feedback { min-height: 1.5em; margin-bottom: 16px; }
+.local-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 14px;
+    text-align: center;
+}
+.gallery-slot {
+    min-width: 0;
+    border: 1px solid #e6ccc2;
+    border-radius: 14px;
+    background: #fffdfb;
+    padding: 12px;
+}
+.empty-slot {
+    min-height: 145px;
+    display: grid;
+    place-items: center;
+    border-style: dashed;
+    background: #fff8f099;
+    color: #94716e;
+    font-size: 14px;
+}
+.filled-slot { box-shadow: 0 4px 12px #87574a16; }
+.filled-slot img { display: block; width: 100%; height: 220px; object-fit: contain; }
+.slot-date { font-size: 12px; margin: 8px 0; }
+.slot-actions { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; }
+.slot-actions a, .slot-actions button, .gallery-open-link {
+    color: #9c4e59;
+    font: 600 13px 'DM Sans', sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.slot-actions button { border: 0; background: none; cursor: pointer; }
+.gallery-note { font-size: 13px; margin-top: 22px; }
+.gallery-save-message { margin: 10px 0; }
+.gallery-open-link { display: inline-block; margin: 8px; }
+@media (max-width: 420px) {
+    .local-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .filled-slot img { height: 170px; }
+}
+
+/* Photo preview dialog */
+.slot-preview {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    border-radius: 8px;
+}
+.photo-dialog {
+    width: min(90vw, 420px);
+    max-height: 92vh;
+    max-height: 92dvh;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #e6ccc2;
+    border-radius: 18px;
+    background: #fffaf5;
+    color: #603b3d;
+    box-shadow: 0 12px 36px #56342d35;
+    text-align: center;
+}
+.photo-dialog::backdrop { background: #50343588; }
+.photo-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.photo-dialog h2 { font: 700 22px 'Playfair Display', Georgia, serif; }
+.dialog-close {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #e6ccc2;
+    border-radius: 50%;
+    background: #fffdfb;
+    color: #754b50;
+    font-size: 24px;
+    cursor: pointer;
+}
+.photo-dialog img {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    height: min(56vh, 500px);
+    object-fit: contain;
+    margin: 12px auto 0;
+}
+.dialog-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.dialog-actions a { text-decoration: none; }
+.dialog-delete {
+    border: 1px solid #bd7680;
+    border-radius: 25px;
+    background: transparent;
+    color: #9c4e59;
+    padding: 10px 15px;
+    font: 700 13px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+#dialogFeedback { color: #9c4e59; font-size: 13px; }
+
+/* Solo camera and shot review */
+.solo-studio {
+    background: radial-gradient(ellipse at top left, #f8e5dc, transparent 44%),
+                linear-gradient(135deg, #fff8ef, #fae9e9);
+    padding: 24px max(20px, calc((100% - 1100px) / 2)) 48px;
+}
+.solo-studio .back { margin-bottom: 12px; }
+.solo-heading { margin: 0 auto 25px; }
+.solo-heading h1 { margin: 8px 0; color: #603536; }
+.solo-heading > p:last-child, .solo-review > p { color: #715b58; line-height: 1.5; }
+.solo-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 20px;
+    text-align: left;
+    align-items: start;
+}
+.solo-camera-panel, .solo-review {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e6ccc2;
+    border-radius: 18px;
+    background: #fffdfb;
+    box-shadow: 0 6px 18px #87574a1a;
+}
+.solo-camera-panel { position: sticky; top: 16px; }
+.solo-workspace h2, .solo-workspace h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #603b3d;
+}
+.solo-workspace h2 { font-size: 23px; }
+.solo-camera-frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin: 14px 0;
+    background: #eadbd5;
+    overflow: hidden;
+}
+.solo-camera-frame video { width: 100%; height: 100%; object-fit: cover; }
+.solo-camera-frame #countdown { inset: 0; display: grid; place-items: center; pointer-events: none; }
+.solo-camera-frame #countdown:empty { display: none; }
+.solo-status { color: #715b58; font-size: 14px; line-height: 1.5; min-height: 2.8em; }
+.solo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.solo-controls .primary-btn, .solo-finish { margin: 0; }
+.solo-stop { background: #8c555d; }
+.solo-text-btn, .solo-shot-controls button {
+    border: 1px solid #d9aaa5;
+    border-radius: 20px;
+    background: #fff8f3;
+    color: #864c54;
+    padding: 8px 12px;
+    font: 600 13px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+.solo-review h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+#soloShotCount { font: 700 13px 'DM Sans', sans-serif; color: #a15d64; }
+.solo-review > p { font-size: 14px; margin: 8px 0 14px; }
+.solo-shots { display: grid; gap: 10px; }
+.solo-shot {
+    display: grid;
+    grid-template-columns: minmax(90px, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #efd8d0;
+    border-radius: 12px;
+    background: #fff8f3;
+}
+.solo-shot-preview {
+    aspect-ratio: 4 / 3;
+    max-height: 120px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border: 1px dashed #d8b7ad;
+    border-radius: 8px;
+    background: #f3e5dd;
+    color: #916f69;
+    font-size: 12px;
+}
+.solo-shot-preview img { width: 100%; height: 100%; object-fit: cover; }
+.solo-shot-controls { display: grid; gap: 5px; min-width: 70px; }
+.solo-shot-controls h3 { font-size: 16px; }
+.solo-shot-controls button { padding: 5px 10px; }
+.solo-studio button:disabled { opacity: .48; cursor: not-allowed; }
+.solo-finish { width: 100%; margin-top: 16px; }
+.solo-final-preview { position: relative; }
+.solo-final-preview img { display: block; width: min(100%, 230px); height: auto; margin: 0 auto 16px; }
+.instant-print-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 330px);
+    margin: 14px auto 20px;
+}
+.instant-camera-unit {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 310px);
+    flex: 0 0 auto;
+    line-height: 0;
+}
+.instant-camera-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    filter: drop-shadow(0 7px 8px #603b3d25);
+}
+.instant-printer-slot {
+    position: absolute;
+    z-index: 3;
+    left: 12%;
+    bottom: 7%;
+    width: 76%;
+    height: 10px;
+    border: 2px solid #593d40;
+    border-radius: 4px;
+    background: #34282a;
+    box-shadow: inset 0 2px 3px #0008, 0 2px 4px #603b3d40;
+}
+.instant-print-stage .instant-paper-window {
+    position: relative;
+    z-index: 1;
+    width: min(48vw, 154px);
+    max-width: calc(100% - 24px);
+    height: 0;
+    overflow: hidden;
+    margin: -20px auto 0;
+    transition: height 4.2s linear;
+}
+.instant-print-stage .instant-paper-window img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 7px 7px 12px;
+    border: 1px solid #e7d9cf;
+    background: #fffdfb;
+    box-shadow: 0 7px 15px #754b502b;
+}
+@media (max-width: 760px) {
+    .solo-workspace { grid-template-columns: 1fr; }
+    .solo-camera-panel { position: static; }
+    .solo-camera-panel, .solo-review { padding: 15px; }
+    .solo-studio { padding: 18px 14px 32px; }
+    .solo-shot-preview { max-height: 150px; }
+}
+
+/* Keep the Together booth in normal document flow so the rounds and room QR
+   remain reachable with the browser's vertical scrollbar on desktop and mobile. */
+#togetherPage {
+    display: grid;
+    grid-template-rows: auto auto auto auto auto auto;
+    align-content: start;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-height: none;
+    overflow: visible;
+}
+
+/* Professional Together Booth layout */
+#togetherPage {
+    --together-ink: #393c38;
+    --together-muted: #68716b;
+    --together-green: #637d6d;
+    --together-green-dark: #4e6758;
+    --together-lilac: #9c89aa;
+    --together-border: #d8ded8;
+    display: grid;
+    grid-template-rows: auto auto auto minmax(145px, 1fr) auto auto;
+    align-content: stretch;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    padding: 10px clamp(12px, 2vw, 30px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: var(--together-ink);
+    background: linear-gradient(135deg, #f6f1e9 0%, #f5f1f4 54%, #edf2ed 100%);
+    font-size: 14px;
+}
+#togetherPage .back {
+    position: absolute;
+    top: 12px;
+    left: clamp(12px, 2vw, 30px);
+    z-index: 5;
+    margin: 0;
+    padding: 8px 13px;
+    border: 1px solid var(--together-border);
+    border-radius: 999px;
+    color: var(--together-green-dark);
+    background: #fff;
+    font-size: 12px;
+}
+#togetherPage .solo-heading {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 150px;
+    text-align: center;
+}
+#togetherPage .solo-heading .eyebrow {
+    margin: 0 0 2px;
+    color: var(--together-green-dark);
+    font-size: 10px;
+    letter-spacing: 1.8px;
+}
+#togetherPage .solo-heading h1 {
+    margin: 0;
+    color: var(--together-ink);
+    font-size: clamp(27px, 3vw, 38px);
+    line-height: 1.08;
+}
+#togetherPage .solo-heading > p:last-child {
+    margin: 3px 0 0;
+    color: var(--together-muted);
+    font-size: 12px;
+}
+#togetherPage .together-capture-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .85fr) minmax(150px, 190px);
+    align-items: center;
+    gap: 8px 16px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 9px 16px;
+    border: 1px solid var(--together-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 3px 12px #303d3510;
+}
+#togetherPage .together-control-group { min-width: 0; justify-content: center; gap: 8px; }
+#togetherPage .together-control-group > label { margin: 0; color: var(--together-ink); font-size: 12px; font-weight: 700; }
+#togetherPage .together-capture-bar select {
+    min-width: 0;
+    max-width: 150px;
+    padding: 7px 10px;
+    border: 1px solid var(--together-border);
+    border-radius: 10px;
+    color: var(--together-ink);
+    background: #f8f7f8;
+    font-size: 12px;
+}
+#togetherPage .mic-switch { min-width: 44px; padding: 6px 9px; border-color: var(--together-border); }
+#togetherPage .together-mic-control #voiceStatus { display: none; }
+#togetherPage .together-capture-bar .together-capture-button {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 11px;
+    color: #fff;
+    background: var(--together-green);
+    font-size: 13px;
+    font-weight: 700;
+}
+#togetherPage .together-capture-bar .together-capture-button:hover { background: var(--together-green-dark); }
+#togetherPage .together-capture-bar .together-cancel-button { justify-self: center; }
+#togetherPage .together-capture-bar p { grid-column: 1 / -1; margin: 0; color: var(--together-muted); font-size: 11px; text-align: center; }
+#togetherPage .together-cameras {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 230px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+}
+#togetherPage .together-camera-card,
+#togetherPage .together-room-panel {
+    position: relative;
+    align-self: stretch;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    margin: 0;
+    padding: 25px 12px 12px;
+    border: 1px solid var(--together-border);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 5px 16px #303d350d;
+}
+#togetherPage .together-camera-card { justify-self: center; }
+#togetherPage .together-camera-card h2 {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: max-content;
+    max-width: 90%;
+    margin: 0;
+    padding: 6px 13px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    color: #fff;
+    background: var(--together-green);
+    font: 700 12px 'DM Sans', sans-serif;
+    white-space: nowrap;
+}
+#togetherPage .together-camera-card:nth-of-type(2) h2 { background: var(--together-lilac); }
+#togetherPage .together-video-frame {
+    width: 100%;
+    height: clamp(132px, 21vh, 205px);
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: 14px;
+    background: #e9e8e8;
+}
+#togetherPage .together-placeholder { gap: 5px; color: var(--together-muted); font-size: 12px; }
+#togetherPage .together-placeholder span { font-size: 24px; }
+#togetherPage .camera-flip-button { padding: 6px 9px; font-size: 11px; }
+#togetherPage .together-room-panel { display: flex; flex-direction: column; justify-content: center; padding: 18px 12px 12px; text-align: center; }
+#togetherPage .room-panel-bow { top: -12px; width: 28px; height: 22px; font-size: 14px; }
+#togetherPage .together-room-panel h2 { margin: 0 0 5px; color: var(--together-ink); font: 700 17px 'Playfair Display', Georgia, serif; }
+#togetherPage .together-room-panel h2 span { color: var(--together-lilac); }
+#togetherPage .room-panel-intro { margin: 0 0 8px; color: var(--together-muted); font-size: 11px; line-height: 1.35; }
+#togetherPage .together-room-actions { display: grid; gap: 6px; }
+#togetherPage .together-room-actions .primary-btn {
+    width: 100%;
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: #fff;
+    background: var(--together-green);
+    font-size: 11px;
+    font-weight: 700;
+}
+#togetherPage .together-join { display: grid; gap: 6px; }
+#togetherPage .together-join input { width: 100%; padding: 8px 9px; border-color: var(--together-border); border-radius: 10px; font-size: 11px; }
+#togetherPage .room-or { color: var(--together-muted); font-size: 10px; }
+#togetherPage .together-room-panel #displayRoomCode { margin: 7px 0 0; color: var(--together-green-dark); font-size: 12px; }
+#togetherPage .together-room-panel #roomMessage,
+#togetherPage .room-sync-status { margin: 4px 0 0; color: var(--together-muted); font-size: 10px; line-height: 1.3; }
+#togetherPage .room-share { gap: 8px; margin: 6px auto 0; padding: 7px; }
+#togetherPage .room-qr { min-width: 0; min-height: 0; padding: 3px; }
+#togetherPage .room-qr canvas,
+#togetherPage .room-qr img { width: 76px; height: 76px; }
+#togetherPage .room-share-copy { gap: 4px; font-size: 10px; }
+#togetherPage .together-review {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--together-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 14px #303d350a;
+}
+#togetherPage .together-review h2 { display: flex; justify-content: space-between; margin: 0 0 2px; color: var(--together-ink); font-size: 17px; }
+#togetherPage .together-review h2 span { color: var(--together-green); font: 700 12px 'DM Sans', sans-serif; }
+#togetherPage .together-review > p { margin: 0 0 6px; color: var(--together-muted); font-size: 10px; }
+#togetherPage .together-rounds { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#togetherPage .together-round { min-width: 0; padding: 6px; border: 1px solid #e2e5e1; border-radius: 12px; background: #f8f8f6; }
+#togetherPage .together-round h3 { margin: 0; padding: 3px 7px; border-radius: 999px; color: #fff; background: var(--together-lilac); font: 700 10px 'DM Sans', sans-serif; }
+#togetherPage .together-round canvas { width: 100%; height: 48px; max-height: 48px; margin: 4px 0 0; border-radius: 7px; object-fit: fill; }
+#togetherPage .together-round-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
+#togetherPage .together-round-actions button { min-width: 0; margin: 0; padding: 4px 5px; border: 1px solid var(--together-border); border-radius: 7px; color: var(--together-green-dark); background: #fff; font-size: 10px; }
+#togetherPage .together-round-actions button:first-child { color: #fff; border-color: var(--together-green); background: var(--together-green); }
+#togetherPage .together-bottom-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, .7fr) auto auto; align-items: center; gap: 10px; margin: 0; }
+#togetherPage .together-bottom-bar .together-lighting { min-width: 0; margin: 0; padding: 7px 10px; border: 1px solid var(--together-border); border-radius: 12px; background: #fff; }
+#togetherPage .together-bottom-bar .together-lighting summary { color: var(--together-ink); font-size: 11px; font-weight: 700; }
+#togetherPage .together-bottom-bar .together-lighting > p,
+#togetherPage .together-bottom-bar .together-lighting > label { font-size: 10px; }
+#togetherPage .together-bottom-bar .together-light-options { gap: 4px; margin: 5px 0; }
+#togetherPage .together-bottom-bar .together-light-options button { padding: 4px 7px; border-color: var(--together-border); border-radius: 999px; font-size: 9px; }
+#togetherPage .together-bottom-bar .together-light-options button[aria-pressed='true'] { color: #fff; border-color: var(--together-green); background: var(--together-green); }
+#togetherPage .together-bottom-bar .together-disconnect { margin: 0; padding: 8px 13px; border: 1px solid var(--together-border); border-radius: 999px; color: var(--together-green-dark); background: #fff; font-size: 11px; }
+#togetherPage .together-bottom-heart { color: var(--together-lilac); font-size: 19px; }
+#togetherPage .together-download-bottom { min-width: 145px; margin: 0; padding: 8px 13px; border-radius: 999px; color: #fff; background: var(--together-green); font-size: 11px; }
+#togetherPage .together-download-bottom[aria-disabled='true'] { opacity: .48; pointer-events: none; }
+#togetherPage :focus-visible { outline: 3px solid #9c89aa; outline-offset: 2px; }
+#togetherPage:has(#togetherResult:not(.hidden)) { grid-template-rows: auto auto auto minmax(130px, .7fr) auto auto auto; }
+#togetherPage .together-result { margin: 0; }
+@media (max-width: 900px) and (min-width: 761px) {
+    #togetherPage { gap: 7px; padding-inline: 10px; }
+    #togetherPage .solo-heading { padding-inline: 120px; }
+    #togetherPage .together-cameras { grid-template-columns: minmax(0, 1fr) minmax(165px, 190px) minmax(0, 1fr); gap: 7px; }
+    #togetherPage .together-camera-card { padding-inline: 8px; }
+    #togetherPage .together-video-frame { height: 125px; }
+    #togetherPage .together-bottom-bar { grid-template-columns: minmax(0, 1fr) auto auto; }
+    #togetherPage .together-bottom-heart { display: none; }
+}
+@media (max-width: 760px) {
+    #togetherPage { display: block; height: auto; min-height: 100dvh; overflow: visible; padding: 16px 12px 24px; }
+    #togetherPage .back { position: static; margin-bottom: 10px; }
+    #togetherPage .solo-heading { padding: 0; margin-bottom: 14px; }
+    #togetherPage .together-capture-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 20px; }
+    #togetherPage .together-cameras { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    #togetherPage .together-camera-card { max-width: none; }
+    #togetherPage .together-video-frame { height: auto; max-height: 300px; aspect-ratio: 16 / 10; }
+    #togetherPage .together-room-panel { min-height: 0; }
+    #togetherPage .together-review { margin-top: 12px; }
+    #togetherPage .together-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #togetherPage .together-bottom-bar { display: flex; align-items: stretch; flex-direction: column; margin-top: 10px; }
+    #togetherPage .together-bottom-heart { display: none; }
+    #togetherPage .together-bottom-bar .together-disconnect,
+    #togetherPage .together-download-bottom { width: 100%; text-align: center; }
+}
+
+/* Keep the four round cards fully inside their review panel. */
+#togetherPage .together-review {
+    align-self: start;
+    min-height: max-content;
+    padding-bottom: 12px;
+    overflow: visible;
+}
+#togetherPage .together-rounds { align-items: stretch; }
+#togetherPage .together-round {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+#togetherPage .together-round > p { margin: 3px 0; font-size: 10px; line-height: 1.25; }
+#togetherPage .together-round-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: auto;
+}
+#togetherPage .together-round-actions button { white-space: nowrap; }
+@media (max-width: 760px) {
+    #togetherPage .together-round-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #togetherPage .together-round-actions button { padding-inline: 3px; font-size: 9px !important; }
+}
+
+/* Let Together Booth grow for the room QR and give both cameras Solo-sized frames. */
+#togetherPage {
+    display: block;
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-y: visible;
+    padding-bottom: 22px;
+}
+#togetherPage .solo-heading { margin-bottom: 12px; }
+#togetherPage .together-capture-bar { margin-bottom: 14px; }
+#togetherPage .together-cameras {
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 250px) minmax(0, 1fr) !important;
+    align-items: stretch;
+    gap: clamp(10px, 1.2vw, 18px);
+    min-height: 0;
+}
+#togetherPage .together-camera-card {
+    align-self: stretch;
+    width: 100%;
+    max-width: 678px;
+    padding: 25px 14px 14px;
+}
+#togetherPage .together-video-frame {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+}
+#togetherPage .together-room-panel {
+    align-self: stretch;
+    height: auto;
+    min-height: 0;
+    padding: 22px 14px 14px;
+}
+#togetherPage .together-review { margin-top: 14px; }
+#togetherPage .together-bottom-bar { margin-top: 12px; }
+@media (max-width: 1050px) and (min-width: 761px) {
+    #togetherPage .together-cameras { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    #togetherPage .together-room-panel { grid-column: 1 / -1; width: min(100%, 440px); justify-self: center; }
+    #togetherPage .together-camera-card { max-width: none; }
+}
+@media (max-width: 760px) {
+    #togetherPage .together-cameras { grid-template-columns: minmax(0, 1fr) !important; }
+    #togetherPage .together-room-panel { grid-column: auto; width: 100%; }
+    #togetherPage .together-camera-card { padding: 25px 12px 12px; }
+}
+#togetherPage .together-review-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(90px, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 7px;
+}
+#togetherPage .together-review-intro { min-width: 0; }
+#togetherPage .together-review-intro h2 { margin: 0 0 2px; color: #414641; font-size: 16px; }
+#togetherPage .together-review-intro p { margin: 0; color: #68716b; font-size: 10px; line-height: 1.25; }
+#togetherPage .together-round-count { justify-self: end; color: #637d6d; font-size: 11px; font-weight: 700; white-space: nowrap; }
+#togetherPage .together-stepper { display: flex; align-items: center; justify-content: center; gap: 5px; }
+#togetherPage .together-stepper > span {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border: 1px solid #d8ded8;
+    border-radius: 50%;
+    color: #718077;
+    background: #f8f8f6;
+    font-size: 10px;
+    font-weight: 700;
+}
+#togetherPage .together-stepper > span.is-current,
+#togetherPage .together-stepper > span.is-complete { color: #fff; border-color: #637d6d; background: #637d6d; }
+#togetherPage .together-stepper > i { width: clamp(10px, 2vw, 30px); height: 2px; border-top: 2px dotted #c8b8cf; }
+#togetherPage .together-round-placeholders { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#togetherPage .together-round-placeholder {
+    display: flex;
+    min-width: 0;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1px;
+    border-radius: 7px;
+    color: #776a76;
+    background: #eee9eb;
+    font-size: 9px;
+}
+#togetherPage .together-round-placeholder > span:first-child { font-size: 14px; }
+#togetherPage .together-round-actions { margin-top: 3px; }
+@media (max-width: 760px) {
+    #togetherPage .together-review-top { grid-template-columns: minmax(0, 1fr) auto; }
+    #togetherPage .together-stepper { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 430px) {
+    #togetherPage .together-capture-bar { gap: 7px; padding: 9px; }
+    #togetherPage .together-control-group { justify-content: space-between; gap: 5px; }
+    #togetherPage .together-rounds { grid-template-columns: 1fr; }
+}
+
+/* Fit the complete Together dashboard into a normal laptop viewport. */
+#togetherPage {
+    padding-top: 8px;
+    padding-bottom: 12px;
+}
+#togetherPage .back {
+    margin-bottom: 3px;
+    padding: 5px 11px;
+    font-size: 12px;
+}
+#togetherPage .solo-heading { margin-bottom: 8px !important; }
+#togetherPage .solo-heading .eyebrow { font-size: 10px !important; }
+#togetherPage .solo-heading h1 {
+    font-size: clamp(26px, 2.4vw, 36px) !important;
+    line-height: 1.05 !important;
+}
+#togetherPage .solo-heading > p:last-child { margin-top: 2px; font-size: 12px !important; }
+#togetherPage .together-capture-bar {
+    gap: 5px 12px;
+    margin-bottom: 10px;
+    padding: 7px 12px;
+}
+#togetherPage .together-control-group > label,
+#togetherPage .together-capture-bar select,
+#togetherPage .together-capture-bar button,
+#togetherPage .together-capture-bar p { font-size: 12px !important; }
+#togetherPage .together-capture-bar select { padding: 6px 9px; }
+#togetherPage .together-capture-bar .together-capture-button {
+    min-width: 145px;
+    padding: 8px 12px;
+    font-size: 13px !important;
+}
+#togetherPage .together-capture-bar p { line-height: 1.15; }
+#togetherPage .together-cameras { gap: 9px; }
+#togetherPage .together-camera-card {
+    padding: 21px 9px 9px;
+    border-radius: 18px;
+}
+#togetherPage .together-video-frame {
+    max-height: 205px;
+    border-radius: 13px;
+}
+#togetherPage .together-placeholder { gap: 3px; font-size: 12px; }
+#togetherPage .together-placeholder span { font-size: 24px; }
+#togetherPage .camera-flip-button { padding: 5px 8px; font-size: 11px; }
+#togetherPage .together-room-panel { padding: 17px 10px 10px; border-radius: 18px; }
+#togetherPage .room-panel-bow { top: -12px; width: 29px; height: 23px; font-size: 15px; }
+#togetherPage .together-room-panel h2 { margin-bottom: 3px; font-size: 16px !important; }
+#togetherPage .room-panel-intro,
+#togetherPage .together-room-panel #roomMessage,
+#togetherPage .together-room-panel #displayRoomCode { font-size: 11px !important; }
+#togetherPage .room-panel-intro { margin-bottom: 6px; }
+#togetherPage .together-room-actions { gap: 5px; }
+#togetherPage .together-room-actions .primary-btn,
+#togetherPage .together-join input { padding: 7px 9px; font-size: 11px; }
+#togetherPage .room-sync-status { font-size: 10px; }
+#togetherPage .together-review { margin-top: 9px; padding: 9px; border-radius: 18px; }
+#togetherPage .together-review h2 { margin-bottom: 3px; font-size: 17px; }
+#togetherPage .together-review > p { margin: 3px 0 6px; font-size: 11px; }
+#togetherPage .together-rounds { gap: 7px; }
+#togetherPage .together-round { padding: 6px; border-radius: 12px; }
+#togetherPage .together-round canvas { max-height: 68px; margin-top: 4px; }
+#togetherPage .together-round-actions { gap: 4px; margin-top: 5px; }
+#togetherPage .together-round-actions button { padding: 4px 5px; font-size: 10px !important; }
+#togetherPage .together-bottom-bar { gap: 8px; margin-top: 8px; }
+#togetherPage .together-bottom-bar .together-lighting { padding: 7px 10px; }
+#togetherPage .together-bottom-bar .together-lighting summary,
+#togetherPage .together-bottom-bar .together-lighting label { font-size: 11px; }
+#togetherPage .together-bottom-bar .together-light-options { gap: 4px; margin: 5px 0; }
+#togetherPage .together-bottom-bar .together-light-options button { padding: 4px 8px; font-size: 10px; }
+#togetherPage .together-bottom-bar .together-disconnect { padding: 8px 13px; font-size: 12px; }
+@media (max-width: 760px) {
+    #togetherPage .together-capture-bar { gap: 6px; padding: 9px; }
+    #togetherPage .together-cameras { gap: 20px; }
+    #togetherPage .together-video-frame { max-height: 250px; }
+    #togetherPage .together-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 850px) and (min-width: 761px) {
+    #togetherPage .solo-heading h1 { font-size: 30px !important; }
+    #togetherPage .together-video-frame { max-height: 175px; }
+    #togetherPage .together-round canvas { max-height: 56px; }
+}
+
+/* Desktop booth dashboard: fixed camera size and one-screen composition. */
+@media (min-width: 761px) {
+    #togetherPage {
+        min-height: 100dvh;
+        padding: 8px 22px 10px;
+    }
+    #togetherPage .back {
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        z-index: 4;
+        margin: 0;
+        padding: 5px 10px;
+    }
+    #togetherPage .solo-heading { margin: 0 auto 8px !important; }
+    #togetherPage .solo-heading .eyebrow { font-size: 9px !important; }
+    #togetherPage .solo-heading h1 { font-size: 30px !important; }
+    #togetherPage .solo-heading > p:last-child { font-size: 11px !important; }
+    #togetherPage .together-capture-bar {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(145px, .9fr);
+        gap: 4px 10px;
+        margin-bottom: 8px;
+        padding: 6px 11px;
+    }
+    #togetherPage .together-control-group > label,
+    #togetherPage .together-capture-bar select { font-size: 11px !important; }
+    #togetherPage .together-capture-bar .together-capture-button {
+        min-width: 135px;
+        padding: 7px 10px;
+        font-size: 12px !important;
+    }
+    #togetherPage .together-capture-bar p { font-size: 10px !important; }
+    #togetherPage .together-cameras {
+        grid-template-columns: minmax(0, 1fr) minmax(185px, 220px) minmax(0, 1fr) !important;
+        gap: 9px;
+    }
+    #togetherPage .together-camera-card {
+        align-self: center;
+        justify-self: center;
+        max-width: 440px;
+        padding: 20px 9px 9px;
+    }
+    #togetherPage .together-video-frame {
+        width: 100%;
+        height: 142px;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: auto;
+    }
+    #togetherPage .together-placeholder { font-size: 11px; }
+    #togetherPage .together-placeholder span { font-size: 21px; }
+    #togetherPage .together-room-panel {
+        align-self: center;
+        padding: 14px 9px 9px;
+    }
+    #togetherPage .together-room-panel h2 { font-size: 15px !important; }
+    #togetherPage .room-panel-intro { font-size: 10px !important; }
+    #togetherPage .together-room-actions .primary-btn,
+    #togetherPage .together-join input { padding: 6px 8px; font-size: 10px; }
+    #togetherPage .together-room-panel #roomMessage,
+    #togetherPage .together-room-panel #displayRoomCode,
+    #togetherPage .room-sync-status { font-size: 9px !important; }
+    #togetherPage .together-review { margin-top: 8px; padding: 8px; }
+    #togetherPage .together-review h2 { font-size: 15px; }
+    #togetherPage .together-review > p { font-size: 10px; }
+    #togetherPage .together-round { padding: 5px; }
+    #togetherPage .together-round canvas {
+        width: 100%;
+        height: 42px;
+        max-height: 42px;
+        object-fit: fill;
+        margin-top: 3px;
+    }
+    #togetherPage .together-round h3 { padding: 3px 7px; font-size: 10px !important; }
+    #togetherPage .together-round-actions { gap: 4px; margin-top: 3px; }
+    #togetherPage .together-round-actions button { padding: 3px 5px; font-size: 9px !important; }
+    #togetherPage .together-bottom-bar { margin-top: 7px; }
+    #togetherPage .together-bottom-bar .together-lighting { padding: 6px 9px; }
+    #togetherPage .together-bottom-bar .together-disconnect { padding: 6px 12px; }
+}
+.together-bottom-heart {
+    justify-self: center;
+    color: #9c89a5;
+    font-size: 24px;
+}
+.together-download-bottom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 165px;
+    margin: 0;
+    padding: 10px 16px;
+    border-radius: 999px;
+    color: #fff;
+    background: var(--together-sage);
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.together-download-bottom:hover { background: var(--together-sage-dark); }
+.together-download-bottom[aria-disabled='true'] {
+    opacity: .5;
+    pointer-events: none;
+}
+@media (min-width: 761px) {
+    #togetherPage .together-bottom-bar {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(45px, .7fr) auto auto;
+        align-items: center;
+    }
+    #togetherPage .together-bottom-heart { font-size: 18px; }
+    #togetherPage .together-download-bottom { min-width: 145px; padding: 7px 12px; font-size: 11px; }
+}
+@media (max-width: 760px) {
+    #togetherPage .together-bottom-heart { display: none; }
+    #togetherPage .together-download-bottom { width: 100%; min-height: 40px; }
+}
+
+/* Bound the booth to the viewport and prevent any child from widening it. */
+#togetherPage {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 8px clamp(10px, 1.2vw, 20px);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+#togetherPage > * { min-width: 0; }
+#togetherPage .solo-heading,
+#togetherPage .together-capture-bar,
+#togetherPage .together-cameras,
+#togetherPage .together-review,
+#togetherPage .together-bottom-bar,
+#togetherPage .together-result {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+#togetherPage .together-capture-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(130px, 170px);
+}
+#togetherPage .together-control-group { min-width: 0; }
+#togetherPage .together-mic-control #voiceStatus { display: none; }
+#togetherPage .together-cameras {
+    grid-template-columns: minmax(0, 1fr) minmax(175px, 215px) minmax(0, 1fr) !important;
+    gap: clamp(6px, .7vw, 12px);
+}
+#togetherPage .together-camera-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    min-width: 0;
+}
+#togetherPage .together-room-panel { box-sizing: border-box; width: 100%; min-width: 0; }
+#togetherPage .together-video-frame { height: 142px; min-height: 0; max-height: none; aspect-ratio: auto; }
+#togetherPage .together-rounds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+    #togetherPage { height: auto; min-height: 100dvh; overflow: visible; }
+    #togetherPage .together-capture-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #togetherPage .together-cameras { grid-template-columns: minmax(0, 1fr) !important; }
+    #togetherPage .together-camera-card { max-width: none; }
+    #togetherPage .together-video-frame { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+    #togetherPage .together-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Together Booth camera layout */
+.together-studio {
+    background: radial-gradient(ellipse at top left, #f8e5dc, transparent 44%),
+                linear-gradient(135deg, #fff8ef, #fae9e9);
+    padding: 24px max(20px, calc((100% - 1100px) / 2)) 48px;
+}
+.together-studio .back { margin-bottom: 12px; }
+.together-room-panel {
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid #e6ccc2;
+    border-radius: 18px;
+    background: #fffdfb;
+    box-shadow: 0 6px 18px #87574a1a;
+}
+.together-room-actions, .together-join {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.together-room-actions .primary-btn { margin: 0; }
+.together-join input {
+    width: min(190px, 100%);
+    padding: 12px;
+    border: 1px solid #d9aaa5;
+    border-radius: 12px;
+    background: #fffaf7;
+    color: #603b3d;
+    font: inherit;
+    text-align: center;
+    text-transform: uppercase;
+}
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+.together-room-panel #displayRoomCode:empty { display: none; }
+.together-room-panel #displayRoomCode { margin-top: 14px; color: #603b3d; font-size: 22px; }
+.together-room-panel #roomMessage { margin-top: 12px; }
+.together-cameras {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    text-align: left;
+}
+.together-camera-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e6ccc2;
+    border-radius: 18px;
+    background: #fffdfb;
+    box-shadow: 0 6px 18px #87574a1a;
+}
+.together-camera-card h2 {
+    color: #603b3d;
+    font: 700 23px 'Playfair Display', Georgia, serif;
+    margin-bottom: 12px;
+}
+.together-video-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #eadbd5;
+}
+.together-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #765d59;
+    text-align: center;
+    font-size: 14px;
+}
+.together-placeholder span { font-size: 32px; }
+.together-video-frame video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+}
+.together-video-frame video.is-live { opacity: 1; }
+#localVideo { transform: scaleX(-1); }
+.together-disconnect { margin-top: 20px; }
+@media (max-width: 760px) {
+    .together-studio { padding: 18px 14px 32px; }
+    .together-cameras { grid-template-columns: 1fr; gap: 14px; }
+    .together-camera-card { padding: 15px; }
+}
+
+/* Together photo timer and screen lighting */
+.together-studio { position: relative; isolation: isolate; }
+.together-studio::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at top, var(--light-color, #f5dfce), transparent 75%),
+                linear-gradient(135deg, var(--light-color, #f5dfce), transparent);
+    opacity: var(--light-strength, .55);
+}
+.together-countdown {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: white;
+    font: 700 clamp(48px, 9vw, 100px) 'DM Sans', sans-serif;
+    text-shadow: 0 3px 15px #442b38;
+    pointer-events: none;
+}
+.together-countdown:empty { display: none; }
+.together-settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+    text-align: left;
+}
+.together-setting-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #e6ccc2;
+    border-radius: 18px;
+    background: #fffdfb;
+    box-shadow: 0 6px 18px #87574a1a;
+    color: #603b3d;
+}
+.together-setting-card h2 { font: 700 23px 'Playfair Display', Georgia, serif; margin-bottom: 10px; }
+.together-setting-card p { color: #715b58; font-size: 14px; line-height: 1.5; margin: 8px 0; }
+.together-setting-card label { display: block; font-size: 14px; margin: 10px 0 6px; }
+.together-setting-card select {
+    padding: 9px 12px;
+    border: 1px solid #d9aaa5;
+    border-radius: 10px;
+    background: #fff8f3;
+    color: #603b3d;
+    font: inherit;
+}
+.together-setting-actions, .together-light-options { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.together-setting-actions .primary-btn { margin: 0; }
+.together-setting-card button:disabled { opacity: .5; cursor: not-allowed; }
+.together-light-options button {
+    border: 1px solid #d9aaa5;
+    border-radius: 20px;
+    padding: 7px 12px;
+    color: #603b3d;
+    background: #fff8f3;
+    cursor: pointer;
+}
+.together-light-options button[aria-pressed='true'] { background: #e8bec1; border-color: #a96770; }
+#lightStrength { width: min(100%, 300px); accent-color: #a96770; }
+.together-result { margin-top: 20px; text-align: center; }
+.together-result img { display: block; width: min(100%, 750px); height: auto; margin: 12px auto; border-radius: 10px; }
+.together-result a { display: inline-block; text-decoration: none; }
+@media (max-width: 760px) {
+    .together-settings { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* Compact controls stay within reach while viewing the cameras. */
+.together-studio { padding-top: 16px; }
+.together-studio .back { margin-bottom: 4px; }
+.together-studio .solo-heading { margin-bottom: 12px; }
+.together-studio .solo-heading h1 { font-size: clamp(27px, 4vw, 36px); margin: 2px 0; }
+.together-studio .solo-heading > p:last-child { font-size: 14px; }
+.together-capture-bar {
+    position: sticky;
+    top: 6px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e6ccc2;
+    border-radius: 14px;
+    background: #fff8f3;
+    box-shadow: 0 3px 12px #87574a22;
+}
+.together-capture-bar select {
+    padding: 7px 9px;
+    border: 1px solid #d9aaa5;
+    border-radius: 10px;
+    background: #fffdfb;
+    color: #603b3d;
+    font: inherit;
+}
+.together-capture-bar .primary-btn { margin: 0; padding: 10px 18px; }
+.together-capture-bar button:disabled { opacity: .55; cursor: not-allowed; }
+.together-capture-bar #togetherCancel:disabled { display: none; }
+.together-capture-bar p { flex-basis: 100%; color: #715b58; font-size: 12px; line-height: 1.3; }
+.together-room-panel { padding: 10px; margin-bottom: 10px; }
+.together-room-panel #roomMessage { margin-top: 5px; }
+.together-room-panel #displayRoomCode { margin-top: 6px; font-size: 18px; }
+.together-camera-card { padding: 12px; }
+.together-camera-card h2 { font-size: 19px; margin-bottom: 6px; }
+.together-video-frame { aspect-ratio: 16 / 10; max-height: 300px; }
+.together-lighting { margin-top: 12px; padding: 12px; text-align: left; }
+.together-lighting summary { cursor: pointer; font-weight: 700; }
+.together-disconnect { margin-top: 10px; }
+@media (max-width: 760px) {
+    .together-cameras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .together-camera-card { padding: 8px; }
+    .together-camera-card h2 { font-size: 15px; }
+    .together-video-frame { aspect-ratio: 4 / 3; }
+    .together-placeholder { font-size: 11px; gap: 2px; padding: 4px; }
+    .together-placeholder span { font-size: 20px; }
+    .together-join input { width: 135px; padding: 8px; }
+    .together-room-actions, .together-join { gap: 6px; }
+    .together-room-actions .primary-btn { padding: 9px 12px; font-size: 13px; }
+}
+
+.together-voice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    color: #715b58;
+    font-size: 13px;
+}
+.together-voice button:disabled { opacity: .55; cursor: not-allowed; }
+.camera-flip-button {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 6;
+    border: 1px solid #e4c4bc;
+    border-radius: 20px;
+    padding: 7px 12px;
+    background: #fff8f3;
+    color: #603b3d;
+    font: 600 13px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+.camera-flip-button:focus-visible { outline: 2px solid #864c54; outline-offset: 2px; }
+.mirror-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #715b58;
+    font-size: 14px;
+    cursor: pointer;
+}
+.mirror-option input { accent-color: #a96770; }
+#soloVideo.is-unmirrored, #localVideo.is-unmirrored { transform: none; }
+#remoteVideo.is-remote-mirrored { transform: scaleX(-1); }
+.view-sync-status { margin: 6px 0 0; color: #715b58; font-size: 12px; }
+.together-review { margin-top: 12px; text-align: left; padding: 14px; }
+.together-review h2 { display: flex; justify-content: space-between; align-items: center; }
+#togetherRoundCount { font: 700 13px 'DM Sans', sans-serif; color: #a15d64; }
+.together-rounds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.together-round {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #efd8d0;
+    border-radius: 12px;
+    background: #fff8f3;
+}
+.together-round h3 { font-size: 16px; color: #603b3d; }
+.together-round canvas { display: block; width: 100%; height: auto; border-radius: 6px; margin-top: 6px; }
+.together-round-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.together-round-actions button { padding: 5px 9px; font-size: 12px; }
+.together-round-actions button:disabled { opacity: .45; cursor: not-allowed; }
+.together-result img { width: min(100%, 600px); }
+.together-print-stage .instant-paper-window { width: min(62vw, 245px); max-width: calc(100% - 24px); }
+.together-downloads { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; align-items: center; }
+@media (max-width: 600px) {
+    .together-rounds { grid-template-columns: 1fr; }
+}
+
+#galleryEditMode { margin: 8px 0 14px; }
+.gallery-edit-button { display: none; margin: 6px auto 0; }
+.gallery-editing .gallery-edit-button { display: inline-block; }
+.gallery-editor {
+    width: min(94vw, 850px);
+    max-height: 90dvh;
+    overflow: auto;
+    margin: auto;
+    padding: 18px;
+    border: 1px solid #e6ccc2;
+    border-radius: 18px;
+    background: #fffdfb;
+    color: #603b3d;
+}
+.gallery-editor::backdrop { background: #50343588; }
+.editor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, .8fr);
+    gap: 18px;
+    align-items: start;
+    margin-top: 12px;
+}
+.editor-preview {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    padding: 8px;
+    background: #f3e5dd;
+    border-radius: 12px;
+}
+.editor-preview canvas {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 60vh;
+    touch-action: none;
+    cursor: grab;
+}
+.editor-tools { display: grid; gap: 8px; min-width: 0; }
+.editor-tools label, .editor-tools p { font-size: 14px; }
+.editor-tools select, .editor-tools input:not([type=range]) {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #d9aaa5;
+    border-radius: 10px;
+    background: #fff8f3;
+    color: #603b3d;
+    font: inherit;
+}
+.editor-stickers, .editor-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.editor-stickers button {
+    font-size: 22px;
+    cursor: pointer;
+    border: 1px solid #e6ccc2;
+    border-radius: 8px;
+    background: #fff8f3;
+    padding: 5px 8px;
+}
+.editor-tools button:disabled { opacity: .5; cursor: not-allowed; }
+.frame-designer:not([hidden]) {
+    display: grid;
+    gap: 7px;
+    padding: 10px;
+    border: 1px solid #e6ccc2;
+    border-radius: 10px;
+    background: #fff8f3;
+}
+.frame-designer input[type=color] {
+    width: 100%;
+    height: 34px;
+    padding: 2px;
+    border: 1px solid #d9aaa5;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.frame-designer input[type=text] {
+    font-family: monospace;
+    letter-spacing: .04em;
+}
+.asset-library {
+    display: grid;
+    gap: 7px;
+    padding: 12px;
+    border: 1px solid #e6ccc2;
+    border-radius: 12px;
+    background: #fff8f3;
+}
+.asset-library h3 { font: 700 17px Georgia, serif; }
+.asset-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.35;
+}
+.asset-option input { width: auto; flex: 0 0 auto; margin: 2px 0 0; }
+.asset-hint { color: #806b68; font-size: 12px; line-height: 1.35; }
+.asset-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+    gap: 6px;
+    max-height: 220px;
+    overflow: auto;
+}
+.asset-tile {
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid #e6ccc2;
+    border-radius: 8px;
+    background: #fff;
+}
+.asset-tile-open {
+    display: grid;
+    width: 100%;
+    gap: 4px;
+    padding: 5px;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: #603b3d;
+    cursor: pointer;
+    font-size: 12px;
+}
+.asset-delete-quick {
+    position: absolute;
+    z-index: 1;
+    top: 3px;
+    right: 3px;
+    display: grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: #8e4c55;
+    color: #fff;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+.asset-delete-quick:hover { background: #6f3640; }
+.asset-tile img, .asset-preview img {
+    width: 100%;
+    object-fit: contain;
+    background: repeating-conic-gradient(#eee 0% 25%, #fff 0% 50%) 50% / 14px 14px;
+}
+.asset-tile img { height: 58px; }
+.asset-preview {
+    position: fixed;
+    width: min(90vw, 380px);
+    max-height: 85dvh;
+    overflow: auto;
+    margin: auto;
+    padding: 16px;
+    border: 1px solid #e6ccc2;
+    border-radius: 14px;
+    background: #fffdfb;
+    color: #603b3d;
+}
+.asset-preview::backdrop { background: #50343588; }
+.asset-preview img { height: min(40vh, 240px); }
+.asset-preview p { margin: 8px 0; overflow-wrap: anywhere; }
+.decorate-page {
+    min-height: 100vh;
+    padding: 18px clamp(12px, 3vw, 44px);
+    background: #fff8f3;
+}
+.decorate-shell { max-width: 1500px; margin: 0 auto; }
+.decorate-shell > .eyebrow { margin-top: 10px; }
+.decorate-shell > h1 { margin: 0 0 6px; }
+.decorate-page .gallery-editor {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 18px clamp(12px, 3vw, 42px);
+    border: 0;
+    border-radius: 0;
+}
+.decorate-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    display: flex;
+    gap: 8px;
+    padding: 8px 0 12px;
+    border-bottom: 1px solid #ecd6cd;
+    background: #fffdfb;
+}
+.decorate-tabs button {
+    min-width: 100px;
+    padding: 10px 16px;
+    border: 1px solid #e4c4bc;
+    border-radius: 22px;
+    background: #fff8f3;
+    color: #603b3d;
+    font: 600 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+.decorate-tabs button[aria-pressed="true"] {
+    border-color: #a96770;
+    background: #a96770;
+    color: #fff;
+}
+.decorate-panel { display: grid; gap: 8px; }
+.decorate-page .gallery-editor .editor-layout {
+    width: min(100%, 1240px);
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
+    gap: clamp(14px, 2vw, 26px);
+    margin: 12px auto 0;
+}
+.decorate-page .editor-preview {
+    position: sticky;
+    top: 12px;
+    align-self: start;
+    min-height: min(68vh, 620px);
+}
+.decorate-page .editor-preview canvas { max-height: 58vh; }
+.decorate-page .editor-tools { max-height: calc(100dvh - 100px); overflow: auto; padding-right: 8px; }
+@media (max-width: 760px) {
+    .decorate-page .gallery-editor .editor-layout { grid-template-columns: minmax(0, 1fr); }
+    .decorate-page .editor-preview { position: static; min-height: 30vh; }
+    .decorate-page .editor-preview canvas { max-height: 30vh; }
+    .decorate-page .editor-tools { max-height: none; overflow: visible; }
+}
+@media (max-width: 600px) {
+    .editor-layout { grid-template-columns: 1fr; }
+    .editor-preview canvas { max-height: 40vh; }
+}
+
+/* Studio and editor polish */
+.solo-studio, .together-studio {
+    padding-left: clamp(14px, 3vw, 42px);
+    padding-right: clamp(14px, 3vw, 42px);
+}
+.solo-heading {
+    max-width: 680px;
+    text-align: center;
+}
+.solo-heading h1 { font-size: clamp(34px, 5vw, 48px); }
+.solo-workspace { gap: clamp(12px, 2vw, 22px); }
+.solo-camera-panel, .solo-review, .together-camera-card, .together-setting-card, .together-room-panel {
+    border-color: #ead1c8;
+    box-shadow: 0 10px 28px #754b5012;
+}
+.solo-camera-panel > h2, .solo-review > h2 { margin-bottom: 10px; }
+.solo-controls .primary-btn, .solo-controls .solo-text-btn { min-height: 42px; }
+.solo-finish { min-height: 44px; font-weight: 700; }
+.solo-shot { grid-template-columns: minmax(0, 1fr) auto; }
+.studio-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+.studio-result-actions > button, .studio-result-actions > a { margin: 0; }
+.studio-result-actions > .primary-btn { min-height: 40px; padding: 10px 16px; }
+.studio-result-actions > .solo-text-btn, .studio-result-actions > .gallery-open-link {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 13px;
+    border: 1px solid #d9aaa5;
+    border-radius: 22px;
+    color: #864c54;
+    background: #fff8f3;
+    text-decoration: none;
+}
+.together-room-panel #roomMessage, #soloStatus, .view-sync-status { overflow-wrap: anywhere; }
+.together-camera-card { padding: clamp(10px, 1.5vw, 18px); }
+.together-review { padding: clamp(12px, 1.7vw, 18px); }
+.together-round { box-shadow: inset 0 1px #fff; }
+.decorate-page .gallery-editor .photo-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    padding: 2px 0 10px;
+    background: #fffdfb;
+}
+.decorate-page .decorate-tabs { top: 44px; }
+.decorate-page .editor-preview {
+    top: 108px;
+    min-height: min(68vh, 620px);
+    background: linear-gradient(145deg, #f8e9e0, #f1ded5);
+}
+.decorate-page .gallery-editor .editor-layout { width: min(100%, 1240px); }
+.decorate-page .editor-preview canvas { max-height: 58vh; }
+.decorate-page .editor-tools { overflow-x: hidden; }
+.decorate-page .editor-tools #editorSave {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #fff8f3;
+    box-shadow: 0 -5px 18px #fffdfbe8, 0 4px 12px #754b5020;
+}
+.decorate-page .asset-library { gap: 9px; }
+.decorate-page .asset-grid { max-height: 190px; }
+@media (max-width: 860px) {
+    .solo-workspace { grid-template-columns: minmax(0, 1fr); }
+    .solo-camera-panel { position: static; }
+}
+@media (max-width: 760px) {
+    .solo-studio, .together-studio { padding-top: 14px; padding-bottom: 30px; }
+    .solo-studio .back, .together-studio .back { margin-bottom: 8px; }
+    .solo-heading { margin-bottom: 16px; }
+    .solo-heading h1 { font-size: clamp(30px, 8vw, 40px); }
+    .solo-camera-panel, .solo-review { padding: 14px; }
+    .studio-result-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .studio-result-actions > * { width: 100%; }
+    .studio-result-actions > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .decorate-page .gallery-editor .editor-layout { gap: 10px; }
+    .decorate-page .editor-preview {
+        position: sticky;
+        top: 104px;
+        z-index: 3;
+        min-height: 0;
+        padding: 6px;
+        box-shadow: 0 6px 16px #603b3d1c;
+    }
+    .decorate-page .editor-preview canvas { max-height: 28vh; }
+    .decorate-page .editor-tools { padding-right: 0; overflow-x: hidden; }
+}
+@media (max-width: 420px) {
+    .together-camera-card { padding: 7px; }
+    .together-camera-card h2 { font-size: 14px; }
+    .together-join input { width: 125px; }
+    .studio-result-actions { grid-template-columns: 1fr; }
+    .studio-result-actions > :last-child:nth-child(odd) { grid-column: auto; }
+}
+
+/* Keep the Solo camera controls and all four shot cards in view. */
+.solo-studio .solo-heading { margin-bottom: 12px; }
+.solo-studio .solo-heading h1 { margin: 3px 0; }
+.solo-studio .solo-camera-frame {
+    width: min(100%, 650px);
+    height: auto;
+    aspect-ratio: 16 / 10;
+    margin: 10px auto;
+}
+.solo-studio .solo-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.solo-studio .solo-shot { gap: 8px; padding: 8px; }
+.solo-studio .solo-shot-preview { max-height: 104px; }
+.solo-studio .solo-shot-controls { min-width: 64px; }
+.solo-studio .solo-shot-controls h3 { font-size: 14px; }
+.solo-studio .solo-shot-controls button { padding: 5px 7px; font-size: 12px; }
+.solo-studio .solo-finish { margin-top: 10px; }
+@media (max-width: 760px) {
+    .solo-studio .solo-camera-frame { width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 10; }
+    .solo-studio .solo-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .solo-studio .solo-shot { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; padding: 7px; }
+    .solo-studio .solo-shot-preview { max-height: 82px; }
+    .solo-studio .solo-shot-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; min-width: 0; }
+    .solo-studio .solo-shot-controls h3 { grid-column: 1 / -1; margin: 0; }
+    .solo-studio .solo-shot-controls button { min-width: 0; padding: 5px 3px; font-size: 11px; }
+}
+@media (max-width: 360px) {
+    .solo-studio .solo-shots { gap: 6px; }
+    .solo-studio .solo-shot-controls button { font-size: 10px; }
+}
+
+.camera-panel-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.camera-panel-toolbar h2 { margin: 0; }
+.photo-filter-control { display: grid; gap: 4px; color: #715b58; font: 600 12px 'DM Sans', sans-serif; }
+.photo-filter-control select { min-width: 135px; padding: 7px 10px; border: 1px solid #d9aaa5; border-radius: 10px; background: #fff8f3; color: #603b3d; font: 13px 'DM Sans', sans-serif; }
+.solo-camera-frame video { filter: none; }
+.together-filter-label { margin: 0; color: #715b58; font-size: 13px; }
+.together-capture-bar select:disabled { opacity: .6; }
+.room-share {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 14px auto 2px;
+    padding: 12px;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid #eed8d0;
+    border-radius: 14px;
+    background: #fff8f3;
+}
+.room-share[hidden] { display: none; }
+.room-qr { display: grid; place-items: center; min-width: 160px; min-height: 160px; padding: 8px; border-radius: 9px; background: #fff; }
+.room-qr img, .room-qr canvas { display: block; max-width: 100%; height: auto; }
+.room-share-copy { display: grid; gap: 8px; justify-items: start; max-width: 230px; text-align: left; }
+.room-share-copy p { margin: 0; }
+.room-share-copy a { color: #864c54; overflow-wrap: anywhere; }
+.room-share-copy button { margin: 0; }
+.print-preview-dialog {
+    width: min(92vw, 520px);
+    max-width: 92vw;
+    max-height: 92dvh;
+    overflow: auto;
+    margin: auto;
+    padding: 18px;
+    border: 1px solid #e6ccc2;
+    border-radius: 18px;
+    color: #603b3d;
+    background: #fffdfb;
+}
+.print-preview-dialog::backdrop { background: #50343588; }
+.print-preview-dialog .photo-dialog-header { margin-bottom: 12px; }
+.print-preview-paper {
+    display: grid;
+    place-items: center;
+    width: fit-content;
+    max-width: 100%;
+    max-height: 66vh;
+    overflow: hidden;
+    margin: 0 auto 14px;
+    border: 1px solid #e7d9cf;
+    background: white;
+    box-shadow: 0 8px 22px #603b3d20;
+}
+.print-preview-paper canvas { display: block; width: auto; height: auto; max-width: min(72vw, 400px); max-height: 64vh; object-fit: contain; }
+.print-preview-controls { display: grid; gap: 8px; }
+.print-preview-controls label { font-size: 13px; font-weight: 700; }
+.print-preview-controls select { padding: 10px; border: 1px solid #d9aaa5; border-radius: 10px; background: #fff8f3; color: #603b3d; font: inherit; }
+.print-preview-controls p { margin: 0; color: #715b58; font-size: 13px; }
+.print-preview-controls .primary-btn { margin: 2px 0 0; }
+@media (max-width: 760px) {
+    .room-share { width: 100%; }
+    .room-qr { min-width: 136px; min-height: 136px; }
+    .room-qr canvas, .room-qr img { width: 120px; height: 120px; }
+    .print-preview-paper canvas { max-width: 78vw; max-height: 58vh; }
+}
+@page stripPage { size: 2in 6in; margin: 0; }
+@page photoPage { size: 4in 6in; margin: 0; }
+@media print {
+    body * { visibility: hidden !important; }
+    #printPreviewDialog[open], #printPreviewDialog[open] * { visibility: visible !important; }
+    #printPreviewDialog[open] {
+        position: fixed;
+        inset: 0;
+        width: auto;
+        height: auto;
+        max-width: none;
+        max-height: none;
+        overflow: visible;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
+    }
+    #printPreviewDialog[data-page="stripPage"] { page: stripPage; }
+    #printPreviewDialog[data-page="photoPage"] { page: photoPage; }
+    .print-preview-dialog .photo-dialog-header, .print-preview-controls { display: none !important; }
+    .print-preview-paper { display: block; width: 100%; height: 100%; max-height: none; margin: 0; border: 0; box-shadow: none; }
+    .print-preview-paper canvas { width: 100%; height: 100%; max-width: none; max-height: none; }
+}
+
+/* Together Booth refreshed with a calm sage-and-lilac palette. */
+.together-studio {
+    --together-ink: #493b47;
+    --together-muted: #746575;
+    --together-sage: #728779;
+    --together-sage-dark: #536b5d;
+    --together-lilac: #c9b7d6;
+    --together-lilac-light: #f1eaf5;
+    --together-line: #d9cbdc;
+    width: min(100%, 1680px);
+    margin-inline: auto;
+    padding: 18px clamp(16px, 3vw, 48px) 34px;
+    color: var(--together-ink);
+    background: radial-gradient(ellipse at 18% 4%, #f4edf1, transparent 38%),
+                radial-gradient(ellipse at 88% 12%, #e7eee8, transparent 42%),
+                #f8f5f0;
+}
+.together-studio .back {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 8px;
+    padding: 9px 15px;
+    border: 1px solid var(--together-line);
+    border-radius: 999px;
+    color: var(--together-sage-dark);
+    background: #fffdfa;
+    box-shadow: 0 4px 12px #493b470d;
+}
+.together-studio .solo-heading { margin: 0 auto 16px; text-align: center; }
+.together-studio .solo-heading .eyebrow { color: var(--together-sage-dark); }
+.together-studio .solo-heading h1 {
+    margin: 0;
+    color: var(--together-ink);
+    font: 700 clamp(34px, 5vw, 54px) 'Playfair Display', Georgia, serif;
+}
+.together-studio .solo-heading > p:last-child { margin: 4px 0 0; color: var(--together-muted); }
+.together-capture-bar {
+    position: static;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin: 0 auto 16px;
+    padding: 12px 18px;
+    border-color: var(--together-line);
+    border-radius: 999px;
+    background: #fffdfa;
+    box-shadow: 0 7px 22px #493b4712;
+}
+.together-control-group { display: flex; align-items: center; gap: 9px; }
+.together-control-group > label { margin: 0; color: var(--together-ink); font-weight: 700; white-space: nowrap; }
+.together-studio .together-capture-bar select {
+    min-width: 96px;
+    padding: 9px 13px;
+    border: 1px solid #d8c8dc;
+    border-radius: 999px;
+    color: var(--together-ink);
+    background: #f5eff6;
+}
+.together-capture-bar .together-capture-button {
+    min-width: 196px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--together-sage);
+    font-size: 16px;
+    font-weight: 700;
+}
+.together-capture-bar .together-capture-button:hover { background: var(--together-sage-dark); }
+.together-capture-bar #togetherCapture:disabled { opacity: .55; }
+.together-capture-bar p { margin: 0; text-align: center; color: var(--together-muted); }
+.together-mic-control { gap: 8px; }
+.mic-switch {
+    min-width: 52px;
+    padding: 7px 12px;
+    border: 1px solid var(--together-line);
+    border-radius: 999px;
+    color: var(--together-ink);
+    background: var(--together-lilac-light);
+    font: 700 12px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+.mic-switch[aria-pressed='true'] { color: white; background: var(--together-sage); }
+.together-mic-control #voiceStatus { max-width: 140px; color: var(--together-muted); font-size: 11px; }
+.together-mic-control #voicePlay { padding: 5px 8px; font-size: 11px; }
+.together-cameras {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 270px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 14px;
+}
+.together-camera-card {
+    position: relative;
+    align-self: stretch;
+    padding: 28px 14px 14px;
+    border: 1px solid var(--together-line);
+    border-radius: 25px;
+    background: #fffdfa;
+    box-shadow: 0 9px 24px #493b4710;
+}
+.together-camera-card h2 {
+    position: absolute;
+    z-index: 2;
+    top: -14px;
+    left: 50%;
+    width: max-content;
+    max-width: 85%;
+    margin: 0;
+    padding: 8px 18px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    color: white;
+    background: var(--together-sage);
+    box-shadow: 0 5px 12px #536b5d30;
+    font: 700 15px 'DM Sans', sans-serif;
+}
+.together-camera-card:nth-of-type(2) h2 { background: #a58caf; }
+.together-video-frame { aspect-ratio: 16 / 10; max-height: 360px; border-radius: 18px; background: #e9e0e7; }
+.together-placeholder { color: #756875; }
+.together-placeholder span { color: var(--together-sage); }
+.together-placeholder p { margin: 0; }
+.together-room-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    min-width: 0;
+    margin: 0;
+    padding: 23px 16px 15px;
+    border: 1px solid var(--together-line);
+    border-radius: 25px;
+    text-align: center;
+    background: #fffdfa;
+    box-shadow: 0 9px 24px #493b4710;
+}
+.room-panel-bow {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    display: grid;
+    width: 38px;
+    height: 30px;
+    place-items: center;
+    transform: translateX(-50%);
+    border: 1px solid #ded0e3;
+    border-radius: 12px;
+    color: #8d7299;
+    background: #f2eaf5;
+    font-size: 20px;
+}
+.together-room-panel h2 { margin: 0 0 6px; color: var(--together-ink); font: 700 20px 'Playfair Display', Georgia, serif; }
+.together-room-panel h2 span { color: #9d7cab; }
+.room-panel-intro { margin: 0 0 10px; color: var(--together-muted); font-size: 13px; line-height: 1.4; }
+.together-room-actions { display: grid; gap: 8px; }
+.together-room-actions .primary-btn {
+    width: 100%;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 999px;
+    color: white;
+    background: var(--together-sage);
+    font-size: 13px;
+    font-weight: 700;
+}
+.together-room-actions .primary-btn:hover { background: var(--together-sage-dark); }
+.room-or { position: relative; color: #a48f9e; font-size: 12px; }
+.room-or::before, .room-or::after { content: ''; position: absolute; top: 50%; width: 34%; height: 1px; background: #e6dbe7; }
+.room-or::before { left: 0; }
+.room-or::after { right: 0; }
+.together-join { display: grid; gap: 7px; }
+.together-join input { width: 100%; padding: 10px 12px; border-color: var(--together-line); border-radius: 999px; background: #fff; }
+.together-room-panel #displayRoomCode { margin: 8px 0 0; color: var(--together-sage-dark); font-size: 15px; }
+.together-room-panel #roomMessage { margin: 5px 0; color: var(--together-muted); font-size: 12px; line-height: 1.35; }
+.together-room-panel .room-share { flex-direction: column; gap: 6px; width: 100%; margin: 5px auto; padding: 8px; }
+.together-room-panel .room-qr { min-width: 0; min-height: 0; padding: 3px; }
+.together-room-panel .room-qr canvas, .together-room-panel .room-qr img { width: 110px; height: 110px; }
+.together-room-panel .room-share-copy { justify-items: center; gap: 4px; max-width: 100%; text-align: center; font-size: 11px; }
+.room-sync-status { margin: 6px 0 0; color: var(--together-muted); font-size: 11px; line-height: 1.3; }
+.together-review { margin-top: 14px; padding: 16px; border-color: var(--together-line); border-radius: 24px; background: #fffdfa; }
+.together-review h2 { color: var(--together-ink); }
+.together-review h2 span { color: var(--together-sage-dark); }
+.together-rounds { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.together-round {
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #dfd2e2;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #f7f0f7, #f5f7f2);
+    box-shadow: inset 0 1px #fff;
+}
+.together-round h3 { display: inline-block; margin: 0; padding: 4px 10px; border-radius: 999px; color: white; background: #8b7697; font: 700 12px 'DM Sans', sans-serif; }
+.together-round canvas { aspect-ratio: 2 / 1; object-fit: cover; border-radius: 10px; margin-top: 8px; background: #eadfe8; }
+.together-round-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.together-round-actions button { margin: 0; border: 1px solid #ddd0e0; border-radius: 999px; color: var(--together-sage-dark); background: #fffdfa; }
+.together-round-actions button:first-child { border-color: var(--together-sage); color: white; background: var(--together-sage); }
+.together-round-actions button:disabled { opacity: .48; }
+.together-bottom-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
+.together-bottom-bar .together-lighting { flex: 1; margin: 0; border-color: var(--together-line); border-radius: 18px; background: #fffdfa; }
+.together-bottom-bar .together-light-options button[aria-pressed='true'] { color: #fff; border-color: var(--together-sage-dark); background: var(--together-sage); }
+.together-bottom-bar #lightStrength { accent-color: var(--together-sage); }
+.together-bottom-bar .together-disconnect { margin: 0; color: var(--together-sage-dark); border: 1px solid var(--together-line); background: #fffdfa; }
+.together-bottom-bar .together-disconnect:hover { color: white; background: var(--together-sage-dark); }
+.together-result { border-color: var(--together-line); border-radius: 24px; background: #fffdfa; }
+.together-result h2 { color: var(--together-ink); }
+@media (max-width: 1120px) {
+    .together-capture-bar { border-radius: 24px; justify-content: center; }
+    .together-cameras { grid-template-columns: minmax(0, 1fr) minmax(215px, 250px) minmax(0, 1fr); gap: 10px; }
+    .together-camera-card { padding-inline: 10px; }
+    .together-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .together-capture-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; border-radius: 20px; }
+    .together-control-group { justify-content: space-between; }
+    .together-capture-bar .together-capture-button { grid-column: 1 / -1; width: 100%; }
+    .together-capture-bar .together-cancel-button { grid-column: 1 / -1; justify-self: center; }
+    .together-capture-bar p { grid-column: 1 / -1; }
+    .together-mic-control #voiceStatus { display: none; }
+    .together-cameras { grid-template-columns: 1fr; gap: 22px; }
+    .together-camera-card:first-child { order: 1; }
+    .together-room-panel { order: 2; }
+    .together-camera-card:nth-of-type(2) { order: 3; }
+    .together-camera-card { padding: 27px 12px 12px; }
+    .together-video-frame { max-height: none; }
+    .together-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .together-bottom-bar { align-items: stretch; flex-direction: column; }
+    .together-bottom-bar .together-disconnect { align-self: center; }
+}
+@media (max-width: 430px) {
+    .together-studio { padding-inline: 12px; }
+    .together-rounds { grid-template-columns: 1fr; }
+    .together-control-group { gap: 5px; }
+    .together-studio .together-capture-bar select { min-width: 0; max-width: 125px; padding-inline: 9px; }
+}
+
+/* Guard against inherited display scaling in the Together controls. */
+#togetherPage .solo-heading { margin: 0 auto 14px !important; }
+#togetherPage .solo-heading h1 {
+    font-size: clamp(30px, 3.2vw, 48px) !important;
+    line-height: 1.08 !important;
+    margin: 2px 0 !important;
+}
+#togetherPage .solo-heading .eyebrow { font-size: 12px !important; letter-spacing: 1.8px; }
+#togetherPage .solo-heading > p:last-child { font-size: 15px !important; line-height: 1.4; }
+#togetherPage .together-capture-bar {
+    display: grid !important;
+    grid-template-columns: auto auto auto minmax(170px, 1fr);
+    align-items: center;
+    justify-content: initial;
+    gap: 8px 18px;
+    max-width: 1380px;
+    padding: 10px 16px;
+    border-radius: 22px;
+}
+#togetherPage .together-control-group,
+#togetherPage .together-control-group > label,
+#togetherPage .together-capture-bar select,
+#togetherPage .together-capture-bar button,
+#togetherPage .together-capture-bar p {
+    font-size: 14px !important;
+    line-height: 1.25;
+}
+#togetherPage .together-control-group > label { font-weight: 700; }
+#togetherPage .together-capture-bar .together-capture-button {
+    justify-self: end;
+    width: auto;
+    min-width: 175px;
+    padding: 10px 17px;
+    font-size: 15px !important;
+}
+#togetherPage .together-capture-bar .together-cancel-button { justify-self: end; }
+#togetherPage .together-capture-bar p { grid-column: 1 / -1; }
+#togetherPage .together-camera-card h2 { font-size: 15px !important; }
+#togetherPage .together-room-panel h2 { font-size: 20px !important; }
+#togetherPage .room-panel-intro,
+#togetherPage .together-room-panel #roomMessage,
+#togetherPage .together-room-panel #displayRoomCode { font-size: 13px !important; }
+#togetherPage .together-round h3,
+#togetherPage .together-round-actions button { font-size: 12px !important; }
+#togetherPage {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+#togetherPage .together-capture-bar,
+#togetherPage .together-cameras,
+#togetherPage .together-review,
+#togetherPage .together-bottom-bar,
+#togetherPage .together-result {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+#togetherPage .together-capture-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(160px, .9fr);
+}
+#togetherPage .together-control-group { min-width: 0; }
+#togetherPage .together-control-group > label { font-size: 13px !important; }
+#togetherPage .together-control-group select { min-width: 0; max-width: 135px; }
+#togetherPage .together-cameras {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(205px, 240px) minmax(0, 1fr) !important;
+    gap: 12px;
+}
+#togetherPage .together-camera-card,
+#togetherPage .together-room-panel { min-width: 0; width: 100%; }
+#togetherPage .together-video-frame { max-height: 255px; }
+#togetherPage .together-review { padding: 12px; }
+#togetherPage .together-round { padding: 7px; }
+#togetherPage .together-round canvas { max-height: 94px; }
+#togetherPage .together-round-actions button { padding: 5px 7px; }
+#togetherPage .together-bottom-bar .together-lighting { padding: 10px 12px; }
+#togetherPage .together-bottom-bar .together-lighting > p,
+#togetherPage .together-bottom-bar .together-lighting > label,
+#togetherPage .together-bottom-bar .together-light-options { font-size: 12px; }
+@media (max-width: 760px) {
+    #togetherPage .together-capture-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #togetherPage .together-cameras { grid-template-columns: minmax(0, 1fr) !important; }
+    #togetherPage .together-capture-bar .together-capture-button,
+    #togetherPage .together-capture-bar .together-cancel-button { justify-self: stretch; }
+    #togetherPage .together-capture-bar .together-capture-button { width: 100%; }
+    #togetherPage .together-video-frame { max-height: 300px; }
+}
+
+/* Final layout overrides keep every desktop section inside one viewport. */
+#togetherPage {
+    display: grid;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+    gap: 9px;
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 9px clamp(12px, 1.5vw, 24px);
+    overflow-x: hidden;
+    overflow-y: hidden;
+    background: linear-gradient(135deg, #f6f1e9 0%, #f5f1f4 54%, #edf2ed 100%);
+}
+#togetherPage .back { position: absolute; top: 10px; left: 20px; z-index: 5; margin: 0; padding: 7px 12px; font-size: 12px; }
+#togetherPage .solo-heading { width: 100%; max-width: none; margin: 0; padding: 0 150px; }
+#togetherPage .solo-heading .eyebrow { margin: 0 0 2px; font-size: 10px; }
+#togetherPage .solo-heading h1 { margin: 0; font-size: clamp(26px, 2.5vw, 34px) !important; line-height: 1.05; }
+#togetherPage .solo-heading > p:last-child { margin: 2px 0 0; font-size: 11px !important; }
+#togetherPage .together-capture-bar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .8fr) minmax(150px, 190px);
+    gap: 7px 12px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid #d8ded8;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px #303d3510;
+}
+#togetherPage .together-control-group { min-width: 0; justify-content: center; gap: 7px; }
+#togetherPage .together-control-group > label { margin: 0; font-size: 12px !important; font-weight: 700; white-space: nowrap; }
+#togetherPage .together-capture-bar select { min-width: 0; max-width: 145px; padding: 7px 9px; border-color: #d8ded8; border-radius: 9px; font-size: 12px !important; }
+#togetherPage .together-mic-control #voiceStatus { display: none; }
+#togetherPage .together-capture-bar .together-capture-button { width: 100%; min-width: 0; margin: 0; padding: 9px 11px; border-radius: 10px; background: #637d6d; font-size: 12px !important; font-weight: 700; }
+#togetherPage .together-capture-bar p { grid-column: 1 / -1; margin: 0; font-size: 10px !important; text-align: center; }
+#togetherPage .together-cameras {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(185px, 220px) minmax(0, 1fr) !important;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+}
+#togetherPage .together-camera-card,
+#togetherPage .together-room-panel { box-sizing: border-box; width: 100%; max-width: 450px; min-width: 0; margin: 0; border: 1px solid #d8ded8; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px #303d350c; }
+#togetherPage .together-camera-card { justify-self: center; padding: 22px 10px 10px; }
+#togetherPage .together-camera-card h2 { top: -11px; padding: 6px 12px; font-size: 12px !important; }
+#togetherPage .together-camera-card:nth-of-type(2) h2 { background: #9c89aa; }
+#togetherPage .together-video-frame { width: 100%; height: 155px; min-height: 0; max-height: none; aspect-ratio: auto; border-radius: 12px; }
+#togetherPage .together-room-panel { display: flex; flex-direction: column; justify-content: center; padding: 16px 10px 10px; text-align: center; }
+#togetherPage .together-room-panel h2 { margin: 0 0 4px; font-size: 16px !important; }
+#togetherPage .room-panel-intro { margin: 0 0 7px; font-size: 10px !important; }
+#togetherPage .together-room-actions { display: grid; gap: 5px; }
+#togetherPage .together-room-actions .primary-btn,
+#togetherPage .together-join input { width: 100%; margin: 0; padding: 7px 8px; border-radius: 9px; font-size: 10px; }
+#togetherPage .together-room-panel #roomMessage,
+#togetherPage .together-room-panel #displayRoomCode,
+#togetherPage .room-sync-status { margin: 4px 0 0; font-size: 9px !important; line-height: 1.25; }
+#togetherPage .room-qr { min-width: 0; min-height: 0; padding: 3px; }
+#togetherPage .room-qr canvas,
+#togetherPage .room-qr img { width: 68px; height: 68px; }
+#togetherPage .together-review { width: 100%; max-width: none; margin: 0; padding: 8px 10px; border: 1px solid #d8ded8; border-radius: 15px; background: #fff; }
+#togetherPage .together-review h2 { display: flex; justify-content: space-between; margin: 0 0 2px; font-size: 15px; }
+#togetherPage .together-review > p { margin: 0 0 5px; font-size: 9px; }
+#togetherPage .together-rounds { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+#togetherPage .together-round { min-width: 0; padding: 5px; border: 1px solid #e2e5e1; border-radius: 10px; background: #f8f8f6; }
+#togetherPage .together-round h3 { margin: 0; padding: 3px 6px; font-size: 9px !important; }
+#togetherPage .together-round canvas { width: 100%; height: 44px; max-height: 44px; margin: 3px 0 0; object-fit: fill; }
+#togetherPage .together-round-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 3px; }
+#togetherPage .together-round-actions button { min-width: 0; margin: 0; padding: 3px 4px; border-radius: 7px; font-size: 9px !important; }
+#togetherPage .together-bottom-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(50px, .7fr) auto auto; align-items: center; gap: 9px; margin: 0; }
+#togetherPage .together-bottom-bar .together-lighting { min-width: 0; margin: 0; padding: 6px 9px; border-color: #d8ded8; border-radius: 11px; background: #fff; }
+#togetherPage .together-bottom-bar .together-lighting summary { font-size: 10px; }
+#togetherPage .together-bottom-bar .together-light-options { gap: 4px; margin: 4px 0; }
+#togetherPage .together-bottom-bar .together-light-options button { padding: 3px 6px; font-size: 9px; }
+#togetherPage .together-bottom-bar .together-disconnect { margin: 0; padding: 7px 12px; border-radius: 999px; color: #4e6758; background: #fff; font-size: 10px; }
+#togetherPage .together-bottom-heart { justify-self: center; color: #9c89aa; font-size: 17px; }
+#togetherPage .together-download-bottom { min-width: 135px; margin: 0; padding: 7px 10px; border-radius: 999px; color: #fff; background: #637d6d; font-size: 10px; }
+#togetherPage:has(#togetherResult:not(.hidden)) { grid-template-rows: auto auto auto minmax(120px, .7fr) auto auto auto; overflow-y: auto; }
+@media (max-width: 900px) and (min-width: 761px) {
+    #togetherPage { gap: 7px; padding-inline: 10px; }
+    #togetherPage .solo-heading { padding-inline: 115px; }
+    #togetherPage .together-cameras { grid-template-columns: minmax(0, 1fr) minmax(155px, 185px) minmax(0, 1fr) !important; gap: 7px; }
+    #togetherPage .together-video-frame { height: 135px; }
+    #togetherPage .together-bottom-bar { grid-template-columns: minmax(0, 1fr) auto auto; }
+    #togetherPage .together-bottom-heart { display: none; }
+}
+@media (max-width: 760px) {
+    #togetherPage { display: block; height: auto; min-height: 100dvh; overflow: visible; padding: 14px 12px 22px; }
+    #togetherPage .back { position: static; margin-bottom: 10px; }
+    #togetherPage .solo-heading { padding: 0; margin-bottom: 14px; }
+    #togetherPage .together-cameras { grid-template-columns: minmax(0, 1fr) !important; gap: 18px; }
+    #togetherPage .together-camera-card { max-width: none; }
+    #togetherPage .together-video-frame { height: auto; aspect-ratio: 16 / 10; }
+    #togetherPage .together-review { margin-top: 12px; }
+    #togetherPage .together-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #togetherPage .together-bottom-bar { display: flex; align-items: stretch; flex-direction: column; margin-top: 10px; }
+    #togetherPage .together-bottom-heart { display: none; }
+    #togetherPage .together-bottom-bar .together-disconnect,
+    #togetherPage .together-download-bottom { width: 100%; text-align: center; }
+}
+
+/* Final Together page flow: expanded lighting controls must take up space. */
+#togetherPage {
+    display: grid !important;
+    grid-template-rows: auto auto auto auto auto auto !important;
+    align-content: start !important;
+    height: auto !important;
+    min-height: 100vh;
+    min-height: 100dvh;
+    max-height: none !important;
+    overflow: visible !important;
+}
+#togetherPage .together-review,
+#togetherPage .together-bottom-bar,
+#togetherPage .together-result {
+    position: relative;
+    align-self: start;
+    height: auto;
+    overflow: visible;
+}
+#togetherPage .together-bottom-bar {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: start;
+}
+#togetherPage .together-bottom-bar .together-lighting {
+    position: relative;
+    height: auto;
+    align-self: start;
+    overflow: visible;
+}
+
+/* Keep the two camera cards and room panel visually grouped with a small gap. */
+#togetherPage .together-cameras {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 220px) minmax(0, 1fr) !important;
+    gap: 12px;
+    justify-content: center;
+}
+#togetherPage .together-camera-card {
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
+}
+@media (max-width: 900px) and (min-width: 761px) {
+    #togetherPage .together-cameras {
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr) minmax(170px, 195px) minmax(0, 1fr) !important;
+        gap: 9px;
+    }
+}
+@media (max-width: 760px) {
+    #togetherPage .together-cameras {
+        max-width: 100%;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px;
+    }
+}
+
+/* Room invite QR appears as a focused modal instead of stretching the room card. */
+.room-share-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(92vw, 390px);
+    max-width: calc(100vw - 28px);
+    max-height: min(88dvh, 620px);
+    margin: auto;
+    padding: 26px 24px 22px;
+    border: 1px solid #e7cfc6;
+    border-radius: 22px;
+    color: #603b3d;
+    background: #fffdfa;
+    box-shadow: 0 22px 70px #3b293544;
+    text-align: center;
+}
+.room-share-dialog::backdrop { background: #37262988; backdrop-filter: blur(3px); }
+.room-share-dialog[open] { display: grid; justify-items: center; gap: 12px; }
+.room-share-dialog h2 { margin: 0; font: 700 25px 'Playfair Display', Georgia, serif; }
+.room-share-instruction { max-width: 290px; margin: 0; color: #765e5e; font-size: 14px; line-height: 1.5; }
+.room-share-dialog .room-qr { min-width: 0; min-height: 0; padding: 12px; border: 1px solid #efded7; border-radius: 16px; background: #fff8f4; }
+.room-share-dialog .room-qr canvas,
+.room-share-dialog .room-qr img { width: 190px; height: 190px; max-width: min(58vw, 190px); }
+.room-share-dialog .room-share-copy { justify-items: center; gap: 8px; max-width: 100%; text-align: center; }
+.room-share-dialog .room-share-copy a { font-size: 13px; }
+.room-share-dialog .room-share-copy button { margin: 0; }
+.room-share-close { position: absolute; top: 10px; right: 12px; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid #e7cfc6; border-radius: 50%; color: #603b3d; background: #fff8f4; font: 24px/1 'DM Sans', sans-serif; cursor: pointer; }
+.room-share-close:hover { background: #f8e9e3; }
+@media (max-width: 480px) {
+    .room-share-dialog { padding: 24px 18px 18px; }
+    .room-share-dialog h2 { font-size: 22px; }
+    .room-share-dialog .room-qr canvas,
+    .room-share-dialog .room-qr img { width: 168px; height: 168px; }
+}
+
+/* Match the Together live camera proportions to the Solo Booth frame. */
+#togetherPage .together-video-frame {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+}
+
+/* Expand the camera row to the page edges so the side gutters disappear. */
+#togetherPage .together-cameras {
+    width: 100%;
+    max-width: none !important;
+    margin-inline: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 220px) minmax(0, 1fr) !important;
+    gap: 12px;
+}
+#togetherPage .together-camera-card {
+    width: 100%;
+    max-width: none;
+}
+@media (max-width: 900px) and (min-width: 761px) {
+    #togetherPage .together-cameras {
+        grid-template-columns: minmax(0, 1fr) minmax(170px, 195px) minmax(0, 1fr) !important;
+        gap: 9px;
+    }
+}
+
+/* Solo Booth dashboard based on the supplied reference. */
+.solo-studio {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px clamp(18px, 3vw, 48px) 40px;
+    background:
+        radial-gradient(ellipse at 0% 0%, #f8dadd 0 14%, transparent 34%),
+        radial-gradient(ellipse at 100% 16%, #f8dadd 0 12%, transparent 32%),
+        radial-gradient(ellipse at 100% 100%, #f8e0d7 0 12%, transparent 34%),
+        linear-gradient(135deg, #fff5ef, #fffaf6 52%, #fff0ed);
+}
+.solo-studio .back {
+    position: absolute;
+    top: 24px;
+    left: clamp(18px, 3vw, 48px);
+    z-index: 2;
+    margin: 0;
+    padding: 10px 17px;
+    border: 1px solid #f0d1ce;
+    border-radius: 999px;
+    background: #fff8f4dc;
+    box-shadow: 0 4px 12px #87454c12;
+}
+.solo-studio .solo-heading {
+    max-width: 780px;
+    margin: 6px auto 30px !important;
+    text-align: center;
+}
+.solo-studio .solo-heading .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    color: #9c4654;
+    font-weight: 700;
+    letter-spacing: 2.3px;
+}
+.solo-studio .solo-heading .eyebrow::before,
+.solo-studio .solo-heading .eyebrow::after {
+    width: min(13vw, 140px);
+    height: 1px;
+    background: #dfa4a2;
+    content: '';
+}
+.solo-studio .solo-heading h1 {
+    margin: 12px 0 4px !important;
+    color: #54252b;
+    font-size: clamp(44px, 5vw, 68px) !important;
+    line-height: 1.04;
+}
+.solo-studio .solo-heading > p:last-child {
+    color: #805258;
+    font-size: clamp(16px, 1.6vw, 22px);
+}
+.solo-studio .solo-workspace {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .96fr);
+    gap: clamp(16px, 2vw, 24px);
+    align-items: stretch;
+}
+.solo-studio .solo-camera-panel,
+.solo-studio .solo-review {
+    position: relative;
+    top: auto;
+    padding: clamp(18px, 2vw, 28px);
+    border: 1px solid #f0cfca;
+    border-radius: 26px;
+    background: #fffaf8eF;
+    box-shadow: 0 12px 30px #873d4b12;
+}
+.solo-studio .camera-panel-toolbar {
+    min-height: 58px;
+    margin-bottom: 12px;
+    padding-left: 68px;
+}
+.solo-studio .camera-panel-toolbar::before {
+    position: absolute;
+    top: 24px;
+    left: 26px;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #f2c5c7;
+    border-radius: 50%;
+    background: #fbe3e6;
+    color: #a13f53;
+    content: '📷';
+    font-size: 23px;
+}
+.solo-studio .camera-panel-toolbar h2,
+.solo-studio .solo-review h2 {
+    color: #54252b;
+    font-size: clamp(21px, 2vw, 27px);
+}
+.solo-studio .photo-filter-control {
+    color: #61363c;
+    font-size: 12px;
+}
+.solo-studio .photo-filter-control select {
+    border-color: #efc9c5;
+    border-radius: 999px;
+    background: #fffdfa;
+}
+.solo-studio .solo-camera-frame {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 10;
+    margin: 10px 0 14px;
+    border: 1px solid #dfacb3;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #dca8b1, #c98d9c);
+    box-shadow: inset 0 0 0 1px #ffffff55;
+}
+.solo-studio .solo-camera-frame #cameraMessage {
+    color: #fffaf8;
+    font-size: 16px;
+    font-weight: 600;
+}
+.solo-studio .solo-camera-frame #cameraMessage::before {
+    display: block;
+    margin-bottom: 12px;
+    color: #fff5f2;
+    content: '♡';
+    font-size: 52px;
+    line-height: 1;
+}
+.solo-studio .solo-status {
+    min-height: 0;
+    padding: 10px 2px 0;
+    border-top: 1px solid #f4e0dc;
+    color: #71464b;
+}
+.solo-studio .solo-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 14px;
+}
+.solo-studio .solo-controls button {
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid #f0c8c6;
+    border-radius: 999px;
+    color: #62353b;
+    background: linear-gradient(135deg, #ffe3e3, #f8cbd0);
+    font-size: 13px;
+    font-weight: 700;
+}
+.solo-studio .solo-controls #soloCameraOn,
+.solo-studio .solo-finish {
+    color: #fff;
+    border-color: #c95b72;
+    background: linear-gradient(135deg, #e8798c, #bd405b);
+    box-shadow: 0 6px 15px #c64c6528;
+}
+.solo-studio .solo-controls #soloCameraOff {
+    border-color: #efcfca;
+    background: #fff8f3;
+}
+.solo-studio .solo-review h2 { margin-bottom: 4px; }
+.solo-studio #soloShotCount {
+    padding: 7px 12px;
+    border: 1px solid #f1cecb;
+    border-radius: 999px;
+    background: #fff0ef;
+    color: #9c4052;
+}
+.solo-studio .solo-review > p { margin: 4px 0 16px; font-size: 14px; }
+.solo-studio .solo-shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.solo-studio .solo-shot {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 8px;
+    min-width: 0;
+    padding: 10px;
+    border-color: #f0d0cc;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fffaf7, #fff1ef);
+    box-shadow: 0 3px 9px #8b50500b;
+}
+.solo-studio .solo-shot-preview {
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+    border-color: #e8b9b8;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #f8e1df, #f4d4d4);
+}
+.solo-studio .solo-shot-controls { min-width: 0; gap: 6px; }
+.solo-studio .solo-shot-controls h3 {
+    margin: 0 0 2px;
+    color: #54252b;
+    font-size: 13px;
+    white-space: nowrap;
+}
+.solo-studio .solo-shot-controls button {
+    width: 100%;
+    padding: 7px 5px;
+    border-color: #efc9c5;
+    border-radius: 999px;
+    background: #fffaf7;
+    color: #62353b;
+    font-size: 11px;
+}
+.solo-studio .solo-finish {
+    min-height: 56px;
+    margin-top: 14px;
+    border-radius: 18px;
+    font-size: 18px;
+}
+@media (max-width: 1000px) {
+    .solo-studio .solo-workspace { grid-template-columns: minmax(0, 1fr); }
+    .solo-studio .solo-camera-panel { position: static; }
+    .solo-studio .solo-camera-frame { max-height: 55vh; }
+}
+@media (max-width: 600px) {
+    .solo-studio { padding: 20px 14px 30px; }
+    .solo-studio .back { position: static; display: inline-flex; margin-bottom: 18px; }
+    .solo-studio .solo-heading { margin: 0 auto 22px !important; }
+    .solo-studio .solo-heading .eyebrow { gap: 8px; font-size: 10px; }
+    .solo-studio .solo-heading h1 { font-size: clamp(40px, 12vw, 54px) !important; }
+    .solo-studio .solo-camera-panel,
+    .solo-studio .solo-review { padding: 16px; border-radius: 20px; }
+    .solo-studio .camera-panel-toolbar { padding-left: 0; align-items: flex-start; }
+    .solo-studio .camera-panel-toolbar::before { display: none; }
+    .solo-studio .solo-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .solo-studio .solo-shots { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep Live Camera and Your Shots as separate side-by-side panels on desktop. */
+.solo-studio .solo-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .96fr);
+    gap: clamp(16px, 2vw, 24px);
+    align-items: stretch;
+}
+.solo-studio .solo-camera-panel { position: static; }
+@media (max-width: 760px) {
+    .solo-studio .solo-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Hidden booth views must stay hidden when their dashboard layout is active. */
+#soloPage.hidden,
+#togetherPage.hidden {
+    display: none !important;
+}
+
+/* Decorate page: roomy canvas beside a clear, scrollable tool panel. */
+.decorate-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 0;
+    color: #57373a;
+    background: linear-gradient(135deg, #fbefea, #fffaf7 55%, #f6e9e4);
+}
+.decorate-page .gallery-editor {
+    padding: 14px clamp(14px, 2.4vw, 36px) 22px;
+    color: #57373a;
+    background: linear-gradient(135deg, #fffaf7, #fffdfb 58%, #fbf1ed);
+}
+.decorate-page .gallery-editor .photo-dialog-header {
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #efded8;
+}
+.decorate-page .photo-dialog-header h2 {
+    color: #5c3037;
+    font: 700 clamp(22px, 2vw, 30px) 'Playfair Display', Georgia, serif;
+}
+.decorate-page .decorate-tabs {
+    top: 54px;
+    gap: 10px;
+    padding: 12px 0 14px;
+    border-bottom-color: #efded8;
+    background: #fffaf7f5;
+    backdrop-filter: blur(10px);
+}
+.decorate-page .decorate-tabs button {
+    min-width: 112px;
+    padding: 10px 18px;
+    border-color: #edcfc9;
+    color: #70484a;
+    background: #fff;
+    font-weight: 700;
+}
+.decorate-page .decorate-tabs button[aria-pressed="true"] {
+    border-color: #bd6575;
+    background: linear-gradient(135deg, #d87988, #b84e65);
+    box-shadow: 0 5px 13px #b84e6528;
+}
+.decorate-page .gallery-editor .editor-layout {
+    width: min(100%, 1580px);
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, .85fr);
+    align-items: start;
+    gap: clamp(16px, 2vw, 28px);
+    margin: 0 auto;
+    padding-top: 16px;
+}
+.decorate-page .editor-preview {
+    position: sticky;
+    top: 126px;
+    display: grid;
+    place-items: center;
+    min-height: calc(100dvh - 150px);
+    padding: clamp(14px, 2vw, 28px);
+    border: 1px solid #eed5cd;
+    border-radius: 24px;
+    background: radial-gradient(ellipse at center, #f8ebe4, #f2dfd7);
+    box-shadow: 0 12px 30px #6b3e3e12;
+}
+.decorate-page .editor-preview canvas {
+    max-width: 100%;
+    max-height: calc(100dvh - 205px);
+    filter: drop-shadow(0 10px 18px #51373720);
+}
+.decorate-page .editor-tools {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    height: calc(100dvh - 126px);
+    max-height: none;
+    padding: 0 4px 10px 0;
+    overflow: auto;
+    scrollbar-gutter: stable;
+}
+.decorate-page .editor-tools > p:first-of-type {
+    margin: 0;
+    color: #796265;
+    font-size: 13px;
+}
+.decorate-page .asset-library,
+.decorate-page .decorate-panel {
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid #ecd5ce;
+    border-radius: 18px;
+    background: #fffdfa;
+    box-shadow: 0 5px 15px #6b3e3e0b;
+}
+.decorate-page .asset-library h3 {
+    color: #633a40;
+    font: 700 19px 'Playfair Display', Georgia, serif;
+}
+.decorate-page .asset-library label,
+.decorate-page .decorate-panel label,
+.decorate-page .editor-tools > label {
+    color: #66474a;
+    font-size: 13px;
+    font-weight: 700;
+}
+.decorate-page .asset-library select,
+.decorate-page .asset-library input[type="file"],
+.decorate-page .editor-tools select,
+.decorate-page .editor-tools input:not([type="range"]) {
+    min-height: 42px;
+    border-color: #e8c9c3;
+    border-radius: 12px;
+    background: #fffaf7;
+}
+.decorate-page .asset-option { align-items: center; font-weight: 500 !important; }
+.decorate-page .asset-hint,
+.decorate-page #editorFrameStatus,
+.decorate-page #assetStatus,
+.decorate-page #editorStatus { color: #806c6d; line-height: 1.45; }
+.decorate-page .asset-grid {
+    max-height: 260px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 2px;
+}
+.decorate-page .asset-tile {
+    border-color: #ead1cb;
+    border-radius: 12px;
+    background: #fff;
+}
+.decorate-page .asset-tile img { height: 72px; }
+.decorate-page .frame-designer:not([hidden]) {
+    gap: 10px;
+    padding: 14px;
+    border-color: #ecd5ce;
+    border-radius: 14px;
+    background: #fff7f3;
+}
+.decorate-page .editor-tools input[type="range"] { width: 100%; accent-color: #bb5d70; }
+.decorate-page .editor-tools .editor-actions { gap: 8px; }
+.decorate-page .editor-tools .editor-actions button,
+.decorate-page .editor-tools > button:not(#editorSave) {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 999px;
+}
+.decorate-page .editor-tools #editorSave {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    min-height: 50px;
+    border: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #d87988, #b84e65);
+    box-shadow: 0 -8px 18px #fffdfbf0, 0 6px 16px #b84e6524;
+    font-size: 15px;
+    font-weight: 700;
+}
+.decorate-page .decorate-panel[hidden],
+.decorate-page .frame-designer[hidden],
+.decorate-page #assetPreview[hidden] {
+    display: none !important;
+}
+@media (max-width: 860px) {
+    .decorate-page .gallery-editor .editor-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+    .decorate-page .editor-preview {
+        position: sticky;
+        top: 116px;
+        z-index: 2;
+        min-height: 0;
+        padding: 10px;
+    }
+    .decorate-page .editor-preview canvas { max-height: 34vh; }
+    .decorate-page .editor-tools { height: auto; max-height: none; overflow: visible; }
+}
+@media (max-width: 520px) {
+    .decorate-page .gallery-editor { padding-inline: 12px; }
+    .decorate-page .decorate-tabs button { flex: 1; min-width: 0; padding-inline: 10px; }
+    .decorate-page .asset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .decorate-page .editor-preview { top: 112px; }
+    .decorate-page .editor-preview canvas { max-height: 29vh; }
+}
+
+/* Stretch Join Together to the full height of the camera row. */
+#togetherPage .together-cameras { align-items: stretch !important; }
+#togetherPage .together-room-panel {
+    align-self: stretch !important;
+    height: auto !important;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+/* Give the round previews enough height to read clearly after capture. */
+#togetherPage .together-round-placeholders {
+    align-items: stretch;
+}
+#togetherPage .together-round-placeholder {
+    width: 100%;
+    height: auto;
+    min-height: 78px;
+    aspect-ratio: 8 / 3;
+    gap: 4px;
+    border: 1px solid #e8dadd;
+    border-radius: 10px;
+    font-size: 11px;
+}
+#togetherPage .together-round-placeholder > span:first-child { font-size: 19px; }
+#togetherPage .together-round canvas {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 8 / 3;
+    object-fit: cover;
+    margin: 6px 0 0;
+    border: 1px solid #e8dadd;
+    border-radius: 10px;
+    background: #eee9eb;
+}
+
+/* Keep the local camera at its original position and give its label room above. */
+#togetherPage .together-camera-card:first-child {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+#togetherPage .together-cameras {
+    padding-top: 12px;
+}
+#togetherPage .together-camera-card h2 {
+    top: -8px;
+}
+
+/* Shared warm cream, dusty rose and berry palette for Together Booth. */
+#togetherPage {
+    --together-ink: #572b35;
+    --together-muted: #805e64;
+    --together-green: #c9677b;
+    --together-green-dark: #a9475d;
+    --together-lilac: #ad8196;
+    --together-border: #efd4d1;
+    --together-sage: #c9677b;
+    --together-sage-dark: #a9475d;
+    --together-lilac-light: #f7e9ed;
+    --together-line: #efd4d1;
+    color: var(--together-ink);
+    background: linear-gradient(135deg, #fff4ee 0%, #fffaf7 52%, #f9e9e8 100%);
+}
+#togetherPage .back,
+#togetherPage .together-disconnect {
+    color: var(--together-green-dark);
+    border-color: var(--together-border);
+    background: #fffdfa;
+}
+#togetherPage .together-capture-bar,
+#togetherPage .together-review,
+#togetherPage .together-camera-card,
+#togetherPage .together-room-panel,
+#togetherPage .together-result {
+    border-color: var(--together-border);
+    background-color: #fffdfa;
+}
+#togetherPage .together-capture-button,
+#togetherPage .together-room-actions .primary-btn,
+#togetherPage .together-round-actions button:first-child,
+#togetherPage .together-download-bottom,
+#togetherPage .together-light-options button[aria-pressed="true"] {
+    color: #fff;
+    border-color: var(--together-green);
+    background: linear-gradient(135deg, #d8798b, #bd5269);
+}
+#togetherPage .together-capture-button:hover,
+#togetherPage .together-room-actions .primary-btn:hover,
+#togetherPage .together-round-actions button:first-child:hover,
+#togetherPage .together-download-bottom:hover {
+    background: var(--together-green-dark);
+}
+#togetherPage .together-camera-card:first-child h2 { background: #c45d72; }
+#togetherPage .together-camera-card:last-child h2,
+#togetherPage .together-round h3 { background: #a57c91; }
+#togetherPage .together-round {
+    border-color: #ecd8d8;
+    background: linear-gradient(145deg, #fff6f2, #f8eeee);
+}
+#togetherPage .together-round-placeholder,
+#togetherPage .together-round canvas,
+#togetherPage .together-video-frame {
+    border-color: #ecd5d4;
+    background-color: #f4e8e8;
+}
+#togetherPage .together-stepper > span.is-current,
+#togetherPage .together-stepper > span.is-complete {
+    color: #fff;
+    border-color: var(--together-green);
+    background: var(--together-green);
+}
+#togetherPage .together-stepper > i { border-color: #dfb6c0; }
+#togetherPage .together-room-panel h2 span,
+#togetherPage .together-bottom-heart { color: var(--together-lilac); }
+#togetherPage .room-panel-bow {
+    color: var(--together-lilac);
+    border-color: #ead0d9;
+    background: #fbecf0;
+}
+#togetherPage .together-round-actions button,
+#togetherPage .together-join input,
+#togetherPage .together-control-group select {
+    border-color: var(--together-border);
+}
+#togetherPage .together-bottom-bar #lightStrength { accent-color: var(--together-green); }
+
+/* Solo camera idle state and screen lighting controls. */
+.solo-studio {
+    isolation: isolate;
+    --solo-light-color: #fff3e8;
+    --solo-light-strength: .45;
+}
+.solo-studio::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: '';
+    background: radial-gradient(ellipse at 24% 38%, var(--solo-light-color), transparent 64%),
+                radial-gradient(ellipse at 90% 76%, var(--solo-light-color), transparent 62%);
+    opacity: var(--solo-light-strength);
+}
+.solo-studio .solo-camera-frame #cameraMessage {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    max-width: calc(100% - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #fffaf8;
+    font-size: clamp(14px, 1.5vw, 18px);
+    text-align: center;
+    text-shadow: 0 2px 8px #672d3d55;
+}
+.solo-studio .solo-camera-frame #cameraMessage::before {
+    display: block;
+    margin: 0;
+    color: #fffaf8;
+    content: '📷';
+    font-size: clamp(42px, 5vw, 62px);
+    line-height: 1;
+    filter: drop-shadow(0 4px 9px #672d3d33);
+}
+.solo-lighting {
+    display: grid;
+    gap: 8px;
+    margin: 8px 0 10px;
+    padding: 11px 14px;
+    border: 1px solid #f0d8d4;
+    border-radius: 15px;
+    background: #fff8f5;
+}
+.solo-lighting summary {
+    color: #663b43;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.solo-lighting > p {
+    margin: 0;
+    color: #80666a;
+    font-size: 12px;
+}
+.solo-light-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.solo-light-options button {
+    min-height: 31px;
+    padding: 6px 11px;
+    border: 1px solid #ecd1d1;
+    border-radius: 999px;
+    color: #69474d;
+    background: #fffdfb;
+    font: 600 11px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+.solo-light-options button[aria-pressed="true"] {
+    border-color: #bd5269;
+    color: #fff;
+    background: #bd5269;
+}
+.solo-lighting label {
+    color: #714b52;
+    font-size: 11px;
+    font-weight: 600;
+}
+.solo-lighting input[type="range"] {
+    width: min(100%, 360px);
+    accent-color: #bd5269;
+}
+@media (max-width: 600px) {
+    .solo-lighting { margin-top: 6px; }
+}
+
+/* Cute blush filter dropdown for Solo Booth. */
+.solo-studio .photo-filter-control {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 6px 8px;
+    color: #74434d;
+    font-size: 12px;
+    font-weight: 700;
+}
+.solo-studio .photo-filter-control::before {
+    grid-column: 1;
+    grid-row: 1;
+    color: #c9677b;
+    content: '✦';
+    font-size: 14px;
+}
+.solo-studio .photo-filter-control select {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 172px;
+    min-height: 44px;
+    padding: 10px 38px 10px 14px;
+    appearance: none;
+    border: 1px solid #e8bfc3;
+    border-radius: 999px;
+    color: #673842;
+    background-color: #fff8f5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23a9475d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    box-shadow: 0 3px 9px #9c465410;
+    font: 600 14px 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.solo-studio .photo-filter-control select:hover {
+    border-color: #cf8290;
+    background-color: #fff1f0;
+}
+.solo-studio .photo-filter-control select:focus-visible {
+    outline: 3px solid #e9b9c2;
+    outline-offset: 2px;
+    border-color: #b84e65;
+    box-shadow: 0 0 0 4px #f9e4e5;
+}
+.solo-studio .photo-filter-control select option {
+    color: #673842;
+    background: #fff8f5;
+}
+.solo-studio .photo-filter-control select option:checked {
+    color: #fff;
+    background: #bd5269;
+}
+@media (min-width: 601px) {
+    .solo-studio .photo-filter-control select { min-width: 190px; }
+}
+
+/* Keep the sticker background-removal control readable in the narrow editor sidebar. */
+.decorate-page .asset-option {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #efd8d4;
+    border-radius: 12px;
+    background: #fff7f4;
+    color: #66474a;
+    line-height: 1.4;
+}
+.decorate-page .asset-option span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.decorate-page .asset-option input {
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: #bd5269;
+}
+.decorate-page .editor-preview canvas {
+    touch-action: none;
+    cursor: grab;
+}
+.decorate-page .editor-preview canvas:active { cursor: grabbing; }
+.decorate-page .editor-tools > .decorate-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 0 12px;
+    border-bottom: 1px solid #efded8;
+    background: #fffaf7f5;
+    backdrop-filter: blur(10px);
+}
+.decorate-page .editor-tools > .decorate-tabs button {
+    flex: 1 1 96px;
+}
+
+/* Landing page refresh inspired by the Little Memories reference. */
+.home {
+    min-height: 100vh;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 8% 8%, #f8d8dc 0 13%, transparent 30%),
+      radial-gradient(ellipse at 96% 34%, #f8dfe2 0 12%, transparent 28%),
+      radial-gradient(ellipse at 10% 88%, #f7d5db 0 15%, transparent 34%),
+      radial-gradient(ellipse at 94% 94%, #f7d3da 0 14%, transparent 31%),
+      linear-gradient(135deg, #fff5f1, #fffaf8 48%, #fff0f1);
+}
+.home::before,
+.home::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    width: 54vw;
+    height: 170px;
+    border-radius: 48% 52% 46% 54%;
+    background: #f7cbd2;
+    opacity: .34;
+    pointer-events: none;
+}
+.home::before { top: -112px; left: -8vw; transform: rotate(-8deg); }
+.home::after { right: -10vw; bottom: -126px; transform: rotate(-7deg); }
+.home .site-header {
+    min-height: 82px;
+    padding-inline: max(3.5%, calc((100% - 1500px) / 2));
+    background: #fffaf7c9;
+    border-bottom: 1px solid #f2dadd;
+}
+.home .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #7b2637;
+    font-size: 17px;
+    letter-spacing: 1.8px;
+}
+.home .brand span:first-child { font-size: 25px; }
+.home .brand span:last-child { color: #c34e68; font-size: 19px; }
+.home .site-nav { gap: clamp(12px, 2vw, 30px); }
+.home .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 13px;
+    border-radius: 999px;
+    color: #633b3d;
+    font-size: 14px;
+    font-weight: 600;
+}
+.home .site-nav a:not(.nav-cta)::before {
+    color: #783f49;
+    font-size: 17px;
+    line-height: 1;
+}
+.home .site-nav a:nth-child(1)::before { content: '⌂'; }
+.home .site-nav a:nth-child(2)::before { content: '▣'; }
+.home .site-nav a:nth-child(3)::before { content: '☼'; }
+.home .site-nav a:nth-child(4)::before { content: '●'; font-size: 13px; }
+.home .site-nav a[aria-current="page"] {
+    color: #a93e57;
+    background: #fbe0e3;
+    box-shadow: 0 2px 5px #9c43501c;
+}
+.home .site-nav .nav-cta {
+    padding: 13px 21px;
+    color: #fff;
+    border: 1px solid #bf5269;
+    background: linear-gradient(135deg, #e1788c, #b9405b);
+    box-shadow: 0 4px 0 #a33f57, 0 8px 16px #a33f5729;
+}
+.home .site-nav .nav-cta::before { content: '📷'; }
+.home .site-nav .nav-cta::after { content: '→'; font-size: 18px; }
+.home .welcome {
+    width: min(calc(100% - 64px), 1320px);
+    padding: 44px 0 30px;
+}
+.home .welcome .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    color: #d66c80;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+}
+.home .welcome .eyebrow::before,
+.home .welcome .eyebrow::after {
+    content: '';
+    width: clamp(38px, 8vw, 110px);
+    height: 1px;
+    background: #dc8e9a;
+}
+.home .welcome h1 {
+    margin: 14px 0 8px;
+    color: #5a2029;
+    font-size: clamp(42px, 5.2vw, 72px);
+    letter-spacing: -2px;
+}
+.home .title-spark { right: -45px; top: -3px; color: #d96a7c; font-size: 32px; }
+.home .subtitle { margin-bottom: 36px; color: #754d4e; font-size: clamp(17px, 1.7vw, 23px); font-weight: 500; }
+.home .mode-container { gap: 24px; }
+.home .mode-card {
+    display: grid;
+    grid-template-columns: minmax(150px, .85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    column-gap: clamp(16px, 2vw, 30px);
+    min-height: 282px;
+    padding: 24px 28px;
+    border: 2px solid #fff;
+    border-top: 2px solid #fff;
+    border-radius: 28px;
+    background: #fffaf8e8;
+    box-shadow: 0 10px 24px #b64c5c20, inset 0 0 0 1px #f5d7d9;
+}
+.home .mode-card:hover { transform: translateY(-4px); box-shadow: 0 15px 28px #b64c5c29; }
+.home .card-art {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: 100%;
+    height: 218px;
+    margin: 0;
+}
+.home .card-art::before {
+    width: min(100%, 176px);
+    height: 176px;
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+    background: #fbe0e5;
+}
+.home .solo-card .card-art::before { background: #f9dce0; }
+.home .art-main {
+    width: min(100%, 188px);
+    height: 156px;
+    left: 50%;
+    top: 42px;
+    transform: translateX(-50%) rotate(-7deg);
+}
+.home .together-card .art-main { transform: translateX(-50%) rotate(-4deg); }
+.home .art-strip { display: none; }
+.home .art-spark { left: auto; right: 5px; top: 23px; color: #ba5968; font-size: 25px; }
+.home .mode-card h2 {
+    grid-column: 2;
+    margin: 0 0 5px;
+    color: #5a2029;
+    font-size: clamp(24px, 2.2vw, 34px);
+}
+.home .mode-card p {
+    grid-column: 2;
+    align-self: start;
+    min-height: 0;
+    color: #633f41;
+    font-size: clamp(14px, 1.15vw, 17px);
+    line-height: 1.55;
+}
+.home .card-actions { grid-column: 2; margin-top: 12px; }
+.home .card-actions .booth-btn {
+    min-width: min(100%, 240px);
+    padding: 15px 22px;
+    border: 1px solid #c45168;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e6798c, #b9405b);
+    font-size: 16px;
+    box-shadow: 0 4px 0 #a33f57, 0 8px 16px #a33f5729;
+}
+.home .together-card .card-actions .booth-btn { background: linear-gradient(135deg, #e6798c, #b9405b); }
+.home .card-actions .text-action { display: none; }
+.home .how-strip {
+    display: block;
+    min-height: 0;
+    margin: 34px 8px 0;
+    padding: 12px 24px 18px;
+    border: 1px solid #fff;
+    border-radius: 26px;
+    background: #fffaf8d9;
+    box-shadow: 0 8px 22px #b64c5c12, inset 0 0 0 1px #f4dfe1;
+    font-size: 14px;
+}
+.home .how-strip h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 14px;
+    color: #702d38;
+    font: 700 25px/1.2 'Playfair Display', Georgia, serif;
+}
+.home .how-strip h2::before,
+.home .how-strip h2::after { content: ''; width: min(16vw, 130px); height: 1px; background: #e1a2aa; }
+.home .how-strip h2 a { color: inherit; text-decoration: none; }
+.home .how-strip p {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    text-align: left;
+    counter-reset: landing-steps;
+}
+.home .how-strip p span {
+    position: relative;
+    min-height: 50px;
+    padding: 2px 4px 0 88px;
+    color: #5d3037;
+    font-size: 16px;
+    font-weight: 700;
+}
+.home .how-strip p span::before {
+    counter-increment: landing-steps;
+    content: counter(landing-steps);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: #e9788d;
+    font-weight: 700;
+}
+.home .how-strip p span::after {
+    position: absolute;
+    left: 42px;
+    top: 1px;
+    color: #823f4a;
+    font-size: 29px;
+}
+.home .how-strip p span:nth-child(1)::after { content: '📷'; }
+.home .how-strip p span:nth-child(2)::after { content: '▣'; }
+.home .how-strip p span:nth-child(3)::after { content: '♡'; font-size: 35px; top: -4px; }
+.home .how-strip small { display: block; margin-top: 3px; color: #805d5e; font-size: 13px; font-weight: 500; }
+.home .home-footer { margin-top: 18px; }
+@media (max-width: 980px) {
+    .home .welcome { width: min(calc(100% - 40px), 760px); padding-top: 34px; }
+    .home .mode-card { grid-template-columns: minmax(125px, .7fr) minmax(0, 1.3fr); min-height: 250px; padding: 20px; }
+    .home .card-art { height: 190px; }
+    .home .card-art::before { width: 145px; height: 145px; top: 20px; }
+    .home .art-main { width: 155px; height: 130px; top: 37px; }
+    .home .how-strip p span { padding-left: 74px; font-size: 14px; }
+    .home .how-strip p span::after { left: 38px; font-size: 24px; }
+}
+@media (max-width: 700px) {
+    .home .site-header { min-height: 0; flex-direction: column; gap: 12px; padding: 14px 12px; }
+    .home .site-nav { justify-content: center; flex-wrap: wrap; gap: 5px; }
+    .home .site-nav a { padding: 8px 10px; font-size: 12px; }
+    .home .site-nav a:not(.nav-cta)::before { display: none; }
+    .home .site-nav .nav-cta { padding: 9px 14px; }
+    .home .welcome { width: min(calc(100% - 28px), 500px); padding: 30px 0 22px; }
+    .home .welcome .eyebrow { gap: 9px; font-size: 11px; letter-spacing: .8px; }
+    .home .welcome .eyebrow::before, .home .welcome .eyebrow::after { width: 22px; }
+    .home .welcome h1 { font-size: clamp(36px, 10vw, 48px); letter-spacing: -1.3px; }
+    .home .title-spark { display: none; }
+    .home .subtitle { margin-bottom: 22px; font-size: 16px; }
+    .home .mode-container { grid-template-columns: 1fr; gap: 14px; }
+    .home .mode-card { min-height: 205px; grid-template-columns: 118px minmax(0, 1fr); column-gap: 14px; padding: 16px; border-radius: 22px; }
+    .home .card-art { height: 160px; }
+    .home .card-art::before { width: 112px; height: 112px; top: 23px; }
+    .home .art-main { width: 124px; height: 104px; top: 31px; }
+    .home .mode-card h2 { font-size: 23px; }
+    .home .mode-card p { font-size: 13px; }
+    .home .card-actions { margin-top: 8px; }
+    .home .card-actions .booth-btn { min-width: 0; padding: 11px 14px; font-size: 13px; }
+    .home .how-strip { margin: 20px 0 0; padding: 12px; border-radius: 20px; }
+    .home .how-strip h2 { font-size: 21px; }
+    .home .how-strip p { grid-template-columns: 1fr; gap: 12px; }
+    .home .how-strip p span { min-height: 40px; padding-left: 78px; }
+    .home .home-footer { margin-top: 14px; }
+}
+@media (max-width: 390px) {
+    .home .mode-card { grid-template-columns: 94px minmax(0, 1fr); column-gap: 10px; padding: 12px; }
+    .home .card-art::before { width: 90px; height: 90px; top: 32px; }
+    .home .art-main { width: 100px; height: 84px; top: 36px; }
+    .home .mode-card h2 { font-size: 20px; }
+    .home .mode-card p { font-size: 12px; }
+}
+
+/* About and How it Works pages follow the refreshed landing page palette. */
+.info-page .info-content {
+    width: min(calc(100% - 40px), 900px);
+    padding-top: clamp(36px, 6vh, 66px);
+}
+.info-page .info-content > .eyebrow {
+    color: #d66c80;
+    font-weight: 700;
+}
+.info-page .info-content > h1 {
+    color: #5a2029;
+    font-size: clamp(38px, 5vw, 62px);
+}
+.info-page .info-intro { color: #754d4e; }
+.info-page .info-panel,
+.info-page .steps-list li {
+    border: 1px solid #fff;
+    border-radius: 24px;
+    background: #fffaf8e8;
+    box-shadow: 0 10px 24px #b64c5c15, inset 0 0 0 1px #f5d7d9;
+}
+.info-page .info-panel + .info-panel { margin-top: 16px; }
+.info-page .info-panel h2,
+.info-page .steps-list h2 { color: #5a2029; }
+.info-page .info-panel p,
+.info-page .steps-list p { color: #68494a; }
+.about-story { position: relative; overflow: hidden; }
+.about-heart {
+    float: right;
+    margin: -10px 4px 6px 18px;
+    color: #df7788;
+    font: 72px/1 'Playfair Display', Georgia, serif;
+    transform: rotate(10deg);
+}
+.about-note { background: linear-gradient(135deg, #fff8f6, #fce9ed) !important; }
+.info-page .about-signoff { margin-top: 14px; color: #b34e64; font-weight: 700; }
+.info-page .steps-list { gap: 14px; }
+.info-page .steps-list li { padding: 22px 24px 22px 74px; }
+.info-page .steps-list li::before {
+    left: 22px;
+    top: 22px;
+    width: 34px;
+    height: 34px;
+    color: #fff;
+    background: #e9788d;
+}
+.info-page .info-link {
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e6798c, #b9405b);
+    box-shadow: 0 4px 0 #a33f57, 0 8px 16px #a33f5729;
+}
+@media (max-width: 620px) {
+    .info-page .info-content { width: min(calc(100% - 28px), 500px); padding-top: 32px; }
+    .info-page .steps-list li { padding: 18px 16px 18px 60px; }
+    .info-page .steps-list li::before { left: 16px; top: 18px; }
+    .about-heart { font-size: 54px; }
+}
