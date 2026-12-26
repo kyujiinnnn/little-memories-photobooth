@@ -3953,3 +3953,38 @@ h1 span {
     #togetherPage .together-control-group > label { font-size: 12px !important; }
     #togetherPage .together-capture-bar select { padding-inline: 7px; }
 }
+
+/* On phones, keep both Together cameras visible beside each other. */
+@media (max-width: 760px) {
+    #togetherPage .together-cameras {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: auto auto;
+        align-items: start;
+        gap: 18px 12px;
+        max-width: 680px;
+    }
+    #togetherPage .together-camera-card:first-child {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    #togetherPage .together-camera-card:last-child {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    #togetherPage .together-room-panel {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+    #togetherPage .together-camera-card { padding: 20px 8px 8px; }
+    #togetherPage .together-camera-card h2 {
+        max-width: calc(100% - 12px);
+        padding: 6px 8px;
+        font-size: clamp(10px, 2.8vw, 13px) !important;
+        white-space: nowrap;
+    }
+    #togetherPage .together-video-frame { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 390px) {
+    #togetherPage .together-cameras { gap: 16px 8px; }
+    #togetherPage .together-camera-card h2 { font-size: 10px !important; }
+}
