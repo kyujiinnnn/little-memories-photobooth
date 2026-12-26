@@ -3841,3 +3841,115 @@ h1 span {
     .info-page .steps-list li::before { left: 16px; top: 18px; }
     .about-heart { font-size: 54px; }
 }
+
+/* Together Booth mobile layout: stack cameras and room, wrap controls cleanly. */
+@media (max-width: 760px) {
+    #togetherPage {
+        display: block !important;
+        width: 100%;
+        min-width: 0;
+        padding: 16px clamp(14px, 4vw, 22px) 28px;
+        overflow-x: clip !important;
+    }
+    #togetherPage .solo-heading {
+        width: 100%;
+        padding: 0;
+        margin: 0 auto 20px;
+    }
+    #togetherPage .solo-heading h1 {
+        font-size: clamp(30px, 8vw, 42px) !important;
+        line-height: 1.14;
+    }
+    #togetherPage .solo-heading > p:last-child { font-size: 14px !important; }
+    #togetherPage .together-capture-bar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        align-items: center;
+        gap: 12px 10px;
+        width: 100%;
+        min-width: 0;
+        margin: 0 0 18px;
+        padding: 16px 14px;
+        border-radius: 22px;
+    }
+    #togetherPage .together-control-group {
+        display: flex;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+    #togetherPage .together-control-group > label { font-size: 13px !important; }
+    #togetherPage .together-capture-bar select {
+        width: auto;
+        max-width: 100%;
+        min-height: 40px;
+        padding: 8px 10px;
+        font-size: 13px !important;
+    }
+    #togetherPage .together-mic-control { grid-column: 1 / -1; }
+    #togetherPage .together-capture-bar .together-capture-button {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 15px !important;
+    }
+    #togetherPage .together-capture-bar .together-cancel-button { grid-column: 1 / -1; width: 100%; }
+    #togetherPage .together-capture-bar > p { grid-column: 1 / -1; font-size: 12px !important; line-height: 1.4; }
+    #togetherPage .together-cameras {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        align-items: start;
+        justify-items: stretch;
+        gap: 20px;
+        width: 100%;
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 12px 0 0;
+    }
+    #togetherPage .together-camera-card,
+    #togetherPage .together-room-panel {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+    }
+    #togetherPage .together-camera-card { padding: 22px 12px 12px; }
+    #togetherPage .together-camera-card h2 { top: -12px; font-size: 14px !important; }
+    #togetherPage .together-video-frame {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+    #togetherPage .together-room-panel {
+        min-height: 0;
+        padding: 20px 16px;
+        border-radius: 22px;
+    }
+    #togetherPage .together-room-panel h2 { font-size: 21px !important; }
+    #togetherPage .room-panel-intro,
+    #togetherPage .together-room-panel #roomMessage,
+    #togetherPage .together-room-panel #displayRoomCode,
+    #togetherPage .room-sync-status { font-size: 13px !important; }
+    #togetherPage .together-room-actions .primary-btn,
+    #togetherPage .together-join input { min-height: 42px; font-size: 13px; }
+    #togetherPage .room-qr canvas,
+    #togetherPage .room-qr img { width: 112px; height: 112px; }
+    #togetherPage .together-review { margin-top: 20px; padding: 14px; }
+    #togetherPage .together-review h2 { font-size: 20px !important; }
+    #togetherPage .together-review > p { font-size: 12px; }
+    #togetherPage .together-rounds { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    #togetherPage .together-round { padding: 8px; }
+    #togetherPage .together-round h3 { font-size: 12px !important; }
+    #togetherPage .together-round canvas { height: 62px; max-height: 62px; }
+    #togetherPage .together-round-actions button { min-height: 30px; font-size: 10px !important; }
+}
+@media (max-width: 390px) {
+    #togetherPage { padding-inline: 12px; }
+    #togetherPage .together-capture-bar { padding-inline: 10px; }
+    #togetherPage .together-control-group { gap: 4px; }
+    #togetherPage .together-control-group > label { font-size: 12px !important; }
+    #togetherPage .together-capture-bar select { padding-inline: 7px; }
+}
